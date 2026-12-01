@@ -14,7 +14,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Layers,
   Play,
   Pause,
   CheckCircle2,
@@ -96,7 +95,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     clientOrScope: "Venpaa Multi-Branch Bookshop (Colombo & Jaffna)",
     summary:
       "All-in-one enterprise ERP, CRM, and multi-branch retail management ecosystem powering Venpaa's bookstore network and online eCommerce store. Engineered with Next.js 14 and Laravel 8, unifying 25+ mission-critical modules including catalog master records, Good Receive Notes (GRN), PO supply chain workflows, POS billing, COD reconciliation, and automated analytics.",
-    previewImage: "/images/projects/venpaa-3d-preview.png",
+    previewImage: "/images/projects/venpaa-3d-preview.png?v=6",
     techStack: [
       "Next.js 14 (App Router)",
       "Laravel 8 REST API",
@@ -128,7 +127,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "High-performance client-server ERP architecture: Next.js 14 (App Router) with TanStack Table and Radix UI components connecting to a secure Laravel 8 REST API authenticated via Sanctum. Features Spatie dynamic RBAC, automated daily database snapshots, multi-branch inventory bin-cards, and AWS S3 document storage.",
     mockupType: "ecommerce",
     liveUrl: "https://web.venpaa.lk/",
-    githubUrl: "https://github.com/Thamalpath",
+    // githubUrl: "https://github.com/Thamalpath",
     gallery: [
       {
         src: "/images/projects/venpaa2.png",
@@ -600,6 +599,142 @@ function CyberBrowserWindow({
   );
 }
 // ============================================================================
+// Interactive 3D Studio Preview Image Frame (Subtle Mouse Tilt + Specular Sheen)
+// ============================================================================
+function Interactive3DPreviewImage({ src, alt }: { src: string; alt: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const [hovered, setHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 9,
+      gx: px * 100,
+      gy: py * 100,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full h-full p-0.5 sm:p-1 overflow-hidden bg-transparent flex items-center justify-center select-none perspective-[1100px]"
+    >
+      {/* Interactive 3D Tilted Transparent PNG Artwork Layer */}
+      <div
+        style={{
+          transform: hovered
+            ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.03)`
+            : "none",
+          transition: hovered
+            ? "transform 140ms ease-out"
+            : "transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+          transformStyle: "preserve-3d",
+        }}
+        className="relative w-full h-full"
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          unoptimized
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 58vw, 860px"
+          className="object-contain object-center"
+          priority
+        />
+      </div>
+
+      {/* Full-Bleed Soft Cursor Specular Sheen (never clips to an inner box) */}
+      <div
+        aria-hidden="true"
+        style={{
+          opacity: hovered ? 0.12 : 0,
+          background: `radial-gradient(circle 240px at ${tilt.gx}% ${tilt.gy}%, rgba(186, 230, 253, 0.5), transparent 72%)`,
+        }}
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300 mix-blend-screen"
+      />
+    </div>
+  );
+}
+
+// ============================================================================
+// Modern Aurora Glass Backdrop (animated mesh glow + screenshot color bleed + grain)
+// ============================================================================
+function GalleryAuroraBackdrop({
+  src,
+  sizes,
+  intensity,
+}: {
+  src: string;
+  sizes: string;
+  intensity: "stage" | "lightbox";
+}) {
+  const strong = intensity === "stage";
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden select-none bg-[#020614]"
+    >
+      {/* Screenshot color bleed (heavily blurred so palette matches the active slide) */}
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes={sizes}
+        className={`object-cover object-center scale-150 blur-[70px] saturate-200 ${
+          strong ? "opacity-70 brightness-95" : "opacity-45 brightness-75"
+        }`}
+      />
+
+      {/* Drifting aurora orbs */}
+      <div
+        className="aurora-anim absolute -top-1/3 -left-1/4 w-3/5 h-4/5 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.55),transparent_68%)] blur-3xl mix-blend-screen"
+        style={{ animation: "auroraDriftA 14s ease-in-out infinite" }}
+      />
+      <div
+        className="aurora-anim absolute -bottom-1/3 -right-1/4 w-3/5 h-4/5 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.5),transparent_68%)] blur-3xl mix-blend-screen"
+        style={{ animation: "auroraDriftB 17s ease-in-out infinite" }}
+      />
+      <div
+        className="aurora-anim absolute top-1/4 left-1/3 w-2/5 h-3/5 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.32),transparent_70%)] blur-3xl mix-blend-screen"
+        style={{ animation: "auroraDriftA 20s ease-in-out infinite reverse" }}
+      />
+
+      {/* Fine perspective grid fading toward the top */}
+      <div className="absolute inset-0 opacity-[0.35] bg-[linear-gradient(rgba(186,230,253,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(186,230,253,0.14)_1px,transparent_1px)] bg-size-[34px_34px] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
+
+      {/* Slow glass light sweep */}
+      <div className="absolute inset-y-0 left-0 w-1/3 overflow-hidden">
+        <div
+          className="aurora-anim absolute inset-y-0 w-full bg-linear-to-r from-transparent via-white/10 to-transparent"
+          style={{ animation: "auroraSweep 9s ease-in-out infinite" }}
+        />
+      </div>
+
+      {/* Film grain for depth */}
+      <div className="absolute inset-0 opacity-[0.07] mix-blend-overlay bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>')]" />
+
+      {/* Deep vignette + luminous top/bottom hairlines */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(1,3,10,0.82)_100%)]" />
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-sky-300/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-indigo-300/50 to-transparent" />
+    </div>
+  );
+}
+
+// ============================================================================
 // Modern Simple Classic Project Visual Mockup Renderers
 // ============================================================================
 function ProjectMockupVisual({
@@ -611,27 +746,10 @@ function ProjectMockupVisual({
 }) {
   const gradientId = useId();
 
-  // If project has custom 3D studio preview image, render it directly without nested browser chrome
+  // If project has custom 3D studio preview image, render it directly with 3D hover polish
   if (item.previewImage) {
     return (
-      <div className="relative w-full h-full overflow-hidden bg-[#01030b] flex items-center justify-center select-none group/preview">
-        {/* Ambient Electric Sapphire Halo */}
-        <div
-          aria-hidden="true"
-          className="absolute -inset-4 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.22),transparent_70%)] opacity-70 group-hover/preview:opacity-100 transition-opacity duration-700 pointer-events-none blur-xl"
-        />
-        <div className="relative w-full h-full">
-          <Image
-            src={item.previewImage}
-            alt={item.title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 900px"
-            className="object-contain object-center scale-[1.02] transition-transform duration-700 group-hover/preview:scale-[1.06]"
-            style={{ imageRendering: "-webkit-optimize-contrast" }}
-            priority
-          />
-        </div>
-      </div>
+      <Interactive3DPreviewImage src={item.previewImage} alt={item.title} />
     );
   }
 
@@ -1040,10 +1158,14 @@ export function Projects() {
       // 5. 3D Amphitheater Carousel Stage with Floating Project Cards
       const stageP = easeOutCubic(clamp01((p - 0.14) / 0.72));
       if (carouselStageRef.current) {
-        const stageY = ((1 - stageP) * (isMobile ? 24 : 45)).toFixed(1);
-        const stageScale = (0.95 + stageP * 0.05).toFixed(3);
         carouselStageRef.current.style.opacity = stageP.toFixed(3);
-        carouselStageRef.current.style.transform = `translate3d(0, ${stageY}px, 0) scale(${stageScale})`;
+        if (stageP >= 0.999) {
+          carouselStageRef.current.style.transform = "none";
+        } else {
+          const stageY = ((1 - stageP) * (isMobile ? 24 : 45)).toFixed(1);
+          const stageScale = (0.95 + stageP * 0.05).toFixed(3);
+          carouselStageRef.current.style.transform = `translate3d(0, ${stageY}px, 0) scale(${stageScale})`;
+        }
       }
 
       // 6. Bottom Navigation Controls & Pagination Dots
@@ -1397,7 +1519,7 @@ export function Projects() {
       {/* ==================================================================== */}
       <div
         ref={carouselStageRef}
-        className="relative z-20 w-full max-w-7xl xl:max-w-screen-2xl 2xl:max-w-[1760px] mx-auto flex flex-col items-center justify-center my-0 py-0 will-change-transform"
+        className="relative z-20 w-full max-w-7xl xl:max-w-screen-2xl 2xl:max-w-[1760px] mx-auto flex flex-col items-center justify-center my-0 py-0"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -1405,7 +1527,7 @@ export function Projects() {
         {/* 3D Curved Cylindrical Carousel of Floating Cards                 */}
         {/* ================================================================ */}
         <div
-          className="relative w-full h-105 sm:h-90 md:h-97.5 lg:h-105 xl:h-110 flex items-center justify-center"
+          className="relative w-full h-126 sm:h-92 md:h-98 lg:h-106 xl:h-112 flex items-center justify-center"
           style={{ perspective: "1500px" }}
         >
           {filteredProjects.map((project, idx) => {
@@ -1421,18 +1543,15 @@ export function Projects() {
 
             if (!isVisible) return null;
 
-            // Responsive 3D Cylindrical Geometry
+            // Responsive 3D Cylindrical Geometry (Center card stays at Z=0 / scale=1 for razor-sharp native text)
             const rotateY = diff * -18;
-            const stepX = isMobileScreen ? 235 : 350;
+            const stepX = isMobileScreen ? 235 : 360;
             const translateX = diff * stepX;
-            const translateZ =
-              Math.abs(diff) === 0
-                ? isMobileScreen
-                  ? 40
-                  : 80
-                : -Math.abs(diff) * (isMobileScreen ? 70 : 110);
+            const translateZ = isCenter
+              ? 0
+              : -Math.abs(diff) * (isMobileScreen ? 90 : 140);
             const scale = isCenter
-              ? 1.0
+              ? 1
               : isImmediate
                 ? isMobileScreen
                   ? 0.85
@@ -1446,12 +1565,15 @@ export function Projects() {
                 key={project.id}
                 onClick={() => setActiveIndex(idx)}
                 style={{
-                  transform: `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                  transform: isCenter
+                    ? "none"
+                    : `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                   opacity,
                   zIndex,
-                  transition: "all 600ms cubic-bezier(0.25, 1, 0.5, 1)",
+                  transition:
+                    "transform 600ms cubic-bezier(0.25, 1, 0.5, 1), opacity 600ms cubic-bezier(0.25, 1, 0.5, 1), border-color 500ms, box-shadow 500ms",
                 }}
-                className={`group absolute w-[94vw] max-w-85 sm:max-w-130 md:max-w-150 lg:max-w-170 xl:max-w-185 h-117.5 sm:h-80 md:h-86.25 lg:h-92.5 xl:h-96.25 rounded-2xl border overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-500 ${
+                className={`group absolute w-[94vw] max-w-88 sm:max-w-140 md:max-w-162 lg:max-w-184 xl:max-w-200 h-124 sm:h-84 md:h-90 lg:h-96 xl:h-100 rounded-2xl border overflow-hidden cursor-pointer ${
                   isCenter
                     ? "bg-[#020614] border-sky-400/80 shadow-[0_0_35px_rgba(56,189,248,0.22),0_25px_60px_rgba(0,0,0,0.95)]"
                     : "bg-[#02050f] border-sky-500/20 shadow-[0_15px_40px_rgba(0,0,0,0.85)] hover:border-sky-400/40 hover:opacity-90"
@@ -1467,43 +1589,43 @@ export function Projects() {
 
                 {/* Modern Classic Landscape 2-Column Split (Stacked on Mobile) */}
                 <div className="flex flex-col-reverse sm:flex-row h-full w-full">
-                  {/* Left Column: Minimalist Editorial Typography & Details */}
-                  <div className="w-full sm:w-[42%] lg:w-[38%] p-3.5 sm:p-4.5 lg:p-5 flex flex-col justify-between shrink-0 bg-[#020614] sm:bg-[#020614]/90 relative z-20 flex-1 border-b sm:border-b-0 sm:border-r border-sky-500/20">
+                  {/* Left Column: Crisp Editorial Typography & Details */}
+                  <div className="w-full sm:w-[45%] lg:w-[44%] p-4 sm:p-5 lg:p-6 flex flex-col justify-between shrink-0 bg-transparent relative z-20 flex-1 sm:border-r sm:border-sky-500/15">
                     {/* Top: Project Number & Category */}
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs sm:text-sm font-bold text-sky-400 tracking-wider">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono text-xs sm:text-sm font-bold text-sky-400 tracking-wider shrink-0">
                         {project.number}
                       </span>
-                      <span className="text-zinc-600">/</span>
-                      <span className="font-mono text-[8.5px] sm:text-[9.5px] tracking-[0.22em] text-zinc-300 uppercase truncate">
+                      <span className="text-zinc-600 shrink-0">/</span>
+                      <span className="font-mono text-[10px] sm:text-[10.5px] font-semibold tracking-[0.12em] text-zinc-200 uppercase truncate">
                         {project.category}
                       </span>
                     </div>
 
-                    {/* Middle: Elegant Serif Title, Scope, Summary & Tech Stack */}
-                    <div className="my-auto py-1 sm:py-0">
-                      <h3 className="font-cinzel text-base sm:text-lg md:text-xl lg:text-2xl font-bold tracking-tight text-white leading-snug group-hover:text-sky-200 transition-colors">
+                    {/* Middle: Crisp Serif Title, Scope, Summary & Tech Stack */}
+                    <div className="my-auto py-1.5 sm:py-0">
+                      <h3 className="font-cinzel text-lg sm:text-xl md:text-[22px] lg:text-2xl font-bold tracking-normal text-white leading-tight group-hover:text-sky-200 transition-colors">
                         {project.shortTitle || project.title}
                       </h3>
-                      <p className="font-mono text-[8.5px] sm:text-[9.5px] text-sky-300 font-semibold tracking-wider uppercase mt-1 leading-snug">
+                      <p className="font-montserrat text-[11px] sm:text-xs text-sky-300 font-semibold tracking-wide mt-1.5 leading-snug">
                         {project.clientOrScope}
                       </p>
-                      <p className="font-montserrat text-xs text-zinc-100 leading-relaxed mt-2 sm:mt-2.5 line-clamp-2 sm:line-clamp-3 font-normal">
+                      <p className="font-montserrat text-xs sm:text-[13px] text-zinc-200 leading-relaxed mt-2.5 sm:mt-3 line-clamp-3 sm:line-clamp-4 font-normal">
                         {project.summary}
                       </p>
 
-                      {/* Understated Tech Stack Badges */}
-                      <div className="flex items-center gap-1.5 flex-wrap mt-2.5 sm:mt-3">
+                      {/* Crisp, Legible Tech Stack Badges */}
+                      <div className="flex items-center gap-1.5 flex-wrap mt-3 sm:mt-3.5">
                         {project.techStack.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="text-[7.5px] sm:text-[8px] font-mono text-sky-200 bg-sky-950/80 border border-sky-400/40 px-2 py-0.5 rounded-md font-semibold"
+                            className="text-[10px] sm:text-[11px] font-mono text-sky-100 bg-sky-950/90 border border-sky-400/45 px-2.5 py-0.5 rounded-md font-medium"
                           >
                             {tech}
                           </span>
                         ))}
                         {project.techStack.length > 4 && (
-                          <span className="text-[7.5px] sm:text-[8px] font-mono text-zinc-400">
+                          <span className="text-[10px] sm:text-[11px] font-mono text-zinc-300 font-medium pl-0.5">
                             +{project.techStack.length - 4}
                           </span>
                         )}
@@ -1518,15 +1640,15 @@ export function Projects() {
                         setSelectedProject(project);
                         setModalGalleryIndex(0);
                       }}
-                      className="group/cta inline-flex items-center gap-2.5 self-start px-5 sm:px-5.5 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-montserrat font-bold text-xs tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(56,189,248,0.4)] hover:bg-sky-300 hover:shadow-[0_6px_28px_rgba(56,189,248,0.65)] hover:-translate-y-0.5 active:translate-y-0 mt-2 sm:mt-0"
+                      className="group/cta inline-flex items-center gap-2.5 self-start px-5 sm:px-5.5 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-montserrat font-bold text-xs tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(56,189,248,0.4)] hover:bg-sky-300 hover:shadow-[0_6px_28px_rgba(56,189,248,0.65)] hover:-translate-y-0.5 active:translate-y-0 mt-2.5 sm:mt-0"
                     >
                       <span>View Project</span>
                       <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5] transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5 text-slate-950" />
                     </button>
                   </div>
 
-                  {/* Right Column: Cyber-Browser Visual Preview (Cleanly Set in Area) */}
-                  <div className="w-full sm:w-[58%] lg:w-[62%] h-52 sm:h-full relative overflow-hidden bg-[#01030a] shrink-0">
+                  {/* Right Column: Visual Preview Area */}
+                  <div className="w-full sm:w-[55%] lg:w-[56%] h-54 sm:h-full relative overflow-hidden bg-transparent shrink-0">
                     <ProjectMockupVisual
                       type={project.mockupType}
                       item={project}
@@ -1636,65 +1758,64 @@ export function Projects() {
               {selectedProject.gallery &&
                 selectedProject.gallery.length > 0 && (
                   <div className="space-y-3 bg-[#01040e] border border-sky-500/30 rounded-xl p-3 sm:p-4">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-mono text-xs tracking-widest text-sky-400 uppercase flex items-center gap-2">
-                        <AppWindow className="w-3.5 h-3.5 text-sky-400" />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="font-mono text-[10px] sm:text-xs tracking-widest text-sky-400 uppercase flex items-center gap-2">
+                        <AppWindow className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                         <span>
-                          ENTERPRISE SYSTEM SCREENSHOTS & REAL WORKFLOWS
+                          ENTERPRISE SYSTEM SCREENSHOTS &amp; REAL WORKFLOWS
                         </span>
                       </h4>
-                      <div className="flex items-center gap-1.5 font-mono text-[9.5px] text-zinc-400">
-                        <span className="text-sky-300 font-bold">
-                          {String(modalGalleryIndex + 1).padStart(2, "0")}
-                        </span>
-                        <span>/</span>
-                        <span>
-                          {String(selectedProject.gallery.length).padStart(
-                            2,
-                            "0",
-                          )}
-                        </span>
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-1 font-mono text-[10px] text-zinc-400">
+                          <span className="text-sky-300 font-bold">
+                            {String(modalGalleryIndex + 1).padStart(2, "0")}
+                          </span>
+                          <span>/</span>
+                          <span>
+                            {String(selectedProject.gallery.length).padStart(
+                              2,
+                              "0",
+                            )}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setIsFullscreenLightbox(true)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-950/80 border border-sky-400/60 text-sky-200 text-[9.5px] sm:text-[10px] font-mono tracking-wider uppercase hover:bg-sky-400 hover:text-black transition-all cursor-pointer"
+                        >
+                          <Maximize2 className="w-3 h-3" />
+                          <span className="hidden sm:inline">FULL SIZE</span>
+                          <span className="sm:hidden">EXPAND</span>
+                        </button>
                       </div>
                     </div>
 
-                    {/* Primary Image Viewport with Hover Zoom & Click to Full Size */}
+                    {/* Primary Responsive Image Viewport — Modern Frosted Ambient Blur Stage + 100% Uncropped Foreground */}
                     <div
-                      className="group/img relative w-full aspect-video rounded-xl overflow-hidden border border-sky-500/30 bg-[#010206] shadow-[0_0_35px_rgba(0,0,0,0.95)] cursor-zoom-in"
+                      className="group/img relative w-full p-2 sm:p-3.5 rounded-xl overflow-hidden border border-sky-400/35 bg-[#020614] shadow-[0_0_40px_rgba(0,0,0,0.95)] cursor-zoom-in flex items-center justify-center"
                       onClick={() => setIsFullscreenLightbox(true)}
                     >
+                      {/* Modern Aurora Glass Backdrop */}
+                      <GalleryAuroraBackdrop
+                        src={selectedProject.gallery[modalGalleryIndex].src}
+                        sizes="(max-width: 1024px) 100vw, 960px"
+                        intensity="stage"
+                      />
+
+                      {/* Crisp, Full Uncropped Foreground Screenshot with Floating Studio Frame */}
                       <Image
                         src={selectedProject.gallery[modalGalleryIndex].src}
                         alt={selectedProject.gallery[modalGalleryIndex].title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 980px"
-                        className="object-contain sm:object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
+                        width={1920}
+                        height={910}
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 88vw, 960px"
+                        className="relative z-10 w-auto max-w-full h-auto max-h-[46vh] sm:max-h-[55vh] md:max-h-[60vh] object-contain object-center block rounded-lg ring-1 ring-white/25 shadow-[0_18px_50px_rgba(0,0,0,0.85),0_0_24px_rgba(56,189,248,0.2)]"
                         priority
                       />
 
-                      {/* Top Floating Badge */}
-                      <div className="absolute top-3 left-3 z-10 flex items-center gap-2 pointer-events-none">
-                        <span className="px-2.5 py-1 rounded-full bg-[#02050f]/90 border border-sky-400/60 text-[9px] font-mono tracking-widest text-sky-200 uppercase font-bold shadow-[0_0_12px_rgba(56,189,248,0.4)] backdrop-blur-md">
-                          {selectedProject.gallery[modalGalleryIndex].badge}
-                        </span>
-                      </div>
-
-                      {/* Hover / Tap Click to Full Size Cue */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsFullscreenLightbox(true);
-                        }}
-                        className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#02050f]/90 border border-sky-400/70 text-sky-200 text-[10px] font-mono tracking-wider uppercase backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.8)] hover:bg-sky-400 hover:text-black hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                      >
-                        <Maximize2 className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">VIEW FULL SIZE</span>
-                        <span className="sm:hidden">EXPAND</span>
-                      </button>
-
                       {/* Prev / Next Chevrons */}
                       {selectedProject.gallery.length > 1 && (
-                        <div className="absolute inset-y-0 inset-x-2 flex items-center justify-between pointer-events-none z-10">
+                        <div className="absolute inset-y-0 inset-x-2 sm:inset-x-3 flex items-center justify-between pointer-events-none z-20">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -1706,7 +1827,7 @@ export function Projects() {
                               );
                             }}
                             aria-label="Previous screenshot"
-                            className="pointer-events-auto p-2 rounded-full bg-[#02050f]/85 border border-sky-500/40 text-zinc-200 hover:text-white hover:border-sky-400 hover:scale-110 active:scale-95 transition-all shadow-[0_0_14px_rgba(0,0,0,0.8)] cursor-pointer"
+                            className="pointer-events-auto p-1.5 sm:p-2 rounded-full bg-[#02050f]/80 border border-sky-500/40 text-zinc-200 hover:text-white hover:bg-[#02050f] hover:border-sky-400 hover:scale-110 active:scale-95 transition-all shadow-[0_0_14px_rgba(0,0,0,0.85)] cursor-pointer"
                           >
                             <ChevronLeft className="w-4 h-4" />
                           </button>
@@ -1721,12 +1842,22 @@ export function Projects() {
                               );
                             }}
                             aria-label="Next screenshot"
-                            className="pointer-events-auto p-2 rounded-full bg-[#02050f]/85 border border-sky-500/40 text-zinc-200 hover:text-white hover:border-sky-400 hover:scale-110 active:scale-95 transition-all shadow-[0_0_14px_rgba(0,0,0,0.8)] cursor-pointer"
+                            className="pointer-events-auto p-1.5 sm:p-2 rounded-full bg-[#02050f]/80 border border-sky-500/40 text-zinc-200 hover:text-white hover:bg-[#02050f] hover:border-sky-400 hover:scale-110 active:scale-95 transition-all shadow-[0_0_14px_rgba(0,0,0,0.85)] cursor-pointer"
                           >
                             <ChevronRight className="w-4 h-4" />
                           </button>
                         </div>
                       )}
+                    </div>
+
+                    {/* Clean Caption Bar (Below Image so Zero Screenshot Area is Blocked) */}
+                    <div className="px-1">
+                      <h5 className="font-montserrat text-xs sm:text-sm font-bold text-white">
+                        {selectedProject.gallery[modalGalleryIndex].title}
+                      </h5>
+                      <p className="font-montserrat text-[11px] sm:text-xs text-zinc-300 leading-relaxed mt-1">
+                        {selectedProject.gallery[modalGalleryIndex].caption}
+                      </p>
                     </div>
 
                     {/* Thumbnail Strip */}
@@ -1739,18 +1870,18 @@ export function Projects() {
                             type="button"
                             onClick={() => setModalGalleryIndex(tIdx)}
                             aria-label={`View ${thumb.title}`}
-                            className={`relative shrink-0 w-20 sm:w-24 aspect-16/10 rounded-md overflow-hidden border transition-all cursor-pointer ${
+                            className={`relative shrink-0 w-24 sm:w-28 aspect-2/1 rounded-md overflow-hidden border bg-[#020614] transition-all cursor-pointer ${
                               isCurrent
-                                ? "border-sky-400 ring-2 ring-sky-400/80 shadow-[0_0_14px_rgba(56,189,248,0.6)] scale-105 opacity-100"
-                                : "border-sky-500/25 opacity-55 hover:opacity-90 hover:border-sky-400/60"
+                                ? "border-sky-400 ring-2 ring-sky-400/80 shadow-[0_0_14px_rgba(56,189,248,0.6)] scale-[1.03] opacity-100"
+                                : "border-sky-500/25 opacity-60 hover:opacity-95 hover:border-sky-400/60"
                             }`}
                           >
                             <Image
                               src={thumb.src}
                               alt={thumb.title}
                               fill
-                              sizes="100px"
-                              className="object-cover object-top"
+                              sizes="120px"
+                              className="object-contain object-center"
                             />
                           </button>
                         );
@@ -1790,9 +1921,8 @@ export function Projects() {
               {selectedProject.modules &&
                 selectedProject.modules.length > 0 && (
                   <div>
-                    <h4 className="font-mono text-xs tracking-widest text-zinc-400 uppercase mb-3 flex items-center gap-2">
-                      <Layers className="w-3.5 h-3.5 text-sky-400" />
-                      <span>ENTERPRISE ARCHITECTURE & SUBSYSTEM MODULES</span>
+                    <h4 className="font-mono text-xs tracking-widest text-zinc-400 uppercase mb-3">
+                      ENTERPRISE ARCHITECTURE &amp; SUBSYSTEM MODULES
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {selectedProject.modules.map((mod, mIdx) => (
@@ -1800,14 +1930,9 @@ export function Projects() {
                           key={mIdx}
                           className="bg-[#030919]/90 border border-sky-500/20 hover:border-sky-500/40 rounded-xl p-3.5 transition-colors"
                         >
-                          <div className="flex items-center justify-between mb-2">
-                            <h5 className="font-cinzel text-xs sm:text-sm font-bold text-sky-200">
-                              {mod.title}
-                            </h5>
-                            <span className="font-mono text-[7.5px] px-2 py-0.5 rounded-full bg-sky-950/80 border border-sky-500/30 text-sky-300 uppercase">
-                              {mod.category}
-                            </span>
-                          </div>
+                          <h5 className="font-cinzel text-xs sm:text-sm font-bold text-sky-200 mb-2">
+                            {mod.title}
+                          </h5>
                           <ul className="space-y-1.5">
                             {mod.features.map((feat, fIdx) => (
                               <li
@@ -1967,7 +2092,7 @@ export function Projects() {
             </div>
           </div>
 
-          {/* Main Image Stage with Pan/Zoom & Swipe */}
+          {/* Main Image Stage with Ambient Blur, Pan/Zoom & Swipe */}
           <div
             className={`relative flex-1 w-full overflow-auto flex items-center justify-center p-2 sm:p-6 ${
               isLightboxZoomed
@@ -1981,6 +2106,14 @@ export function Projects() {
             onTouchStart={handleLightboxTouchStart}
             onTouchEnd={handleLightboxTouchEnd}
           >
+            {/* Modern Aurora Glass Backdrop in Fit Mode */}
+            {!isLightboxZoomed && (
+              <GalleryAuroraBackdrop
+                src={selectedProject.gallery[modalGalleryIndex].src}
+                sizes="100vw"
+                intensity="lightbox"
+              />
+            )}
             {/* Prev Chevron */}
             {selectedProject.gallery.length > 1 && (
               <button
@@ -2003,7 +2136,7 @@ export function Projects() {
               className={`relative transition-all duration-300 flex items-center justify-center ${
                 isLightboxZoomed
                   ? "w-[160vw] sm:w-[135vw] h-[160vh] sm:h-[135vh] max-w-none max-h-none shrink-0"
-                  : "w-full h-full max-h-[80vh] sm:max-h-[82vh]"
+                  : "w-full h-full max-h-[78vh] sm:max-h-[82vh] px-8 sm:px-14"
               }`}
             >
               <Image
@@ -2011,7 +2144,7 @@ export function Projects() {
                 alt={selectedProject.gallery[modalGalleryIndex].title}
                 fill
                 sizes="100vw"
-                className="object-contain"
+                className="object-contain object-center"
                 priority
               />
             </div>
@@ -2048,18 +2181,18 @@ export function Projects() {
                     type="button"
                     onClick={() => setModalGalleryIndex(tIdx)}
                     aria-label={`View ${thumb.title}`}
-                    className={`relative shrink-0 w-14 sm:w-20 aspect-16/10 rounded-md overflow-hidden border transition-all cursor-pointer ${
+                    className={`relative shrink-0 w-18 sm:w-24 aspect-2/1 rounded-md overflow-hidden border bg-[#020614] transition-all cursor-pointer ${
                       isCurrent
                         ? "border-sky-400 ring-2 ring-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.7)] scale-105 opacity-100"
-                        : "border-sky-500/30 opacity-50 hover:opacity-90 hover:border-sky-400/60"
+                        : "border-sky-500/30 opacity-55 hover:opacity-95 hover:border-sky-400/60"
                     }`}
                   >
                     <Image
                       src={thumb.src}
                       alt={thumb.title}
                       fill
-                      sizes="80px"
-                      className="object-cover object-top"
+                      sizes="100px"
+                      className="object-contain object-center"
                     />
                   </button>
                 );

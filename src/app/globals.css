@@ -223,3 +223,21 @@ body {
 .animate-ground-gleam {
   animation: groundGleam 5s ease-in-out infinite;
 }
+
+/* Gallery aurora backdrop drift */
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.18); }
+}
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate3d(7%, 5%, 0) scale(1.1); }
+  50% { transform: translate3d(-8%, -6%, 0) scale(0.95); }
+}
+@keyframes auroraSweep {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  40%, 60% { opacity: 1; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-anim { animation: none !important; }
+}
