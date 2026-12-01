@@ -109,6 +109,9 @@ export function JourneySkillsDeck() {
 
       if (containerRef.current) {
         containerRef.current.style.height = `${totalHeight}px`;
+        containerRef.current.dataset.skillsScrollOffset = String(
+          delta1 + transDist,
+        );
       }
 
       return metricsRef.current;

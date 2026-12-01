@@ -14,6 +14,7 @@ export function Hero() {
   const [isButtonOpening, setIsButtonOpening] = useState(false);
   const [isClosingButton, setIsClosingButton] = useState(false);
   const closingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
 
   const handleOpenMobileMenu = useCallback((e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -96,6 +97,9 @@ export function Hero() {
   useEffect(() => {
     return () => {
       if (closingTimeoutRef.current) clearTimeout(closingTimeoutRef.current);
+      if (scrollRafRef.current !== null) {
+        cancelAnimationFrame(scrollRafRef.current);
+      }
     };
   }, []);
 
@@ -718,7 +722,7 @@ export function Hero() {
     { label: "SKILLS", href: "#skills" },
     { label: "EXPERIENCE", href: "#experience" },
     { label: "PROJECTS", href: "#projects" },
-    { label: "CERTIFICATIONS", href: "#skills" },
+    { label: "CERTIFICATIONS", href: "#certifications" },
     { label: "CONTACT", href: "#contact" },
   ];
 
@@ -729,30 +733,94 @@ export function Hero() {
   ) => {
     if (label) setActiveNav(label);
     if (!href.startsWith("#")) return;
-    const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
-    e.preventDefault();
 
     const startY = window.scrollY;
-    const targetY = target.getBoundingClientRect().top + startY;
-    const distance = targetY - startY;
-    const duration = 1450;
+    const isDesktop = window.innerWidth >= 1024;
+    let targetY: number | null = null;
+
+    if (href === "#home") {
+      targetY = 0;
+    } else if (isDesktop && (href === "#journey" || href === "#skills")) {
+      const deck = document.getElementById("journey-skills-deck");
+      if (deck) {
+        const deckTop = deck.getBoundingClientRect().top + startY;
+        const skillsOffset =
+          href === "#skills"
+            ? Number(deck.dataset.skillsScrollOffset || 0)
+            : 0;
+        targetY = deckTop + skillsOffset;
+      }
+    }
+
+    if (targetY === null) {
+      const target = document.querySelector<HTMLElement>(href);
+      if (!target) return;
+      targetY = target.getBoundingClientRect().top + startY;
+    }
+
+    e.preventDefault();
+
+    // Cancel any in-flight smooth scroll so animations never fight
+    if (scrollRafRef.current !== null) {
+      cancelAnimationFrame(scrollRafRef.current);
+      scrollRafRef.current = null;
+    }
+
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    const clampedTargetY = Math.min(Math.max(targetY, 0), maxScroll);
+    const distance = clampedTargetY - startY;
+
+    if (Math.abs(distance) < 2) {
+      window.scrollTo({ top: clampedTargetY, behavior: "instant" });
+      return;
+    }
+
+    // Distance-scaled duration for snappy short jumps & cinematic long glides
+    const duration = Math.min(1400, Math.max(650, Math.abs(distance) * 0.42));
     let startTime: number | null = null;
 
-    const easeInOutQuart = (t: number) =>
-      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    const cancelOnUserInput = () => {
+      if (scrollRafRef.current !== null) {
+        cancelAnimationFrame(scrollRafRef.current);
+        scrollRafRef.current = null;
+      }
+      cleanupListeners();
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener("wheel", cancelOnUserInput);
+      window.removeEventListener("touchstart", cancelOnUserInput);
+      window.removeEventListener("keydown", cancelOnUserInput);
+    };
+
+    window.addEventListener("wheel", cancelOnUserInput, { passive: true });
+    window.addEventListener("touchstart", cancelOnUserInput, { passive: true });
+    window.addEventListener("keydown", cancelOnUserInput, { passive: true });
+
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
     const step = (timestamp: number) => {
       if (startTime === null) startTime = timestamp;
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      window.scrollTo(0, startY + distance * easeInOutQuart(progress));
+      const nextY = startY + distance * easeInOutCubic(progress);
+
+      // Use "instant" per rAF frame so CSS scroll-smooth never stutters against JS easing
+      window.scrollTo({ top: nextY, behavior: "instant" });
+
       if (progress < 1) {
-        requestAnimationFrame(step);
+        scrollRafRef.current = requestAnimationFrame(step);
+      } else {
+        scrollRafRef.current = null;
+        cleanupListeners();
       }
     };
 
-    requestAnimationFrame(step);
+    scrollRafRef.current = requestAnimationFrame(step);
   };
 
   const isIgnited = introPhase !== "walking";

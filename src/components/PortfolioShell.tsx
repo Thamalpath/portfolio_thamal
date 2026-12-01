@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { JourneySkillsDeck } from "@/components/JourneySkillsDeck";
 import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
+import { Certifications } from "@/components/Certifications";
 import { PageLoader } from "@/components/PageLoader";
 
 export function PortfolioShell() {
@@ -91,6 +92,7 @@ export function PortfolioShell() {
             <JourneySkillsDeck />
             <Experience />
             <Projects />
+            <Certifications />
           </div>
         </>
       )}
