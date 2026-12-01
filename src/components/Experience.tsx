@@ -172,70 +172,94 @@ interface ExperienceItem {
 
 const EXPERIENCES: ExperienceItem[] = [
   {
-    id: "onimta",
+    id: "onimta-se",
     year: "2026",
-    period: "July 2025 – Present",
-    role: "Full-Stack Software Engineer",
+    period: "2026 – Present",
+    role: "Software Engineer",
     company: "Onimta Information Technology (Pvt) Ltd",
     iconType: "rocket",
     summary:
-      "Delivering scalable full-stack platforms across CRM, ERP, eCommerce & distribution platforms consisting of 25+ business modules.",
+      "Architecting and delivering scalable enterprise platforms across ERP, multi-branch inventory, BI reporting, and omnichannel e-commerce & mobile APIs.",
     bullets: [
-      "Architected 25+ business modules using React.js, Next.js, Laravel, Node.js, and MySQL for enterprise operations.",
-      "Designed secure RESTful APIs with validation layers supporting real-time cross-platform communication.",
-      "Implemented Role-Based Access Control (RBAC) and JWT authentication across high-volume platforms.",
-      "Optimized relational database schemas and indexing strategies, enhancing query efficiency under heavy load.",
+      "Lead engineering across multi-module ERP & inventory systems, dynamic SQL BI reporting suites, and high-throughput web/mobile REST APIs.",
+      "Integrated production AI assistant & natural-language BI workflows using configurable LLM API keys alongside granular Spatie RBAC security.",
+      "Engineered multi-gateway payment rails (PayHere, Mintpay, Koko), Firebase FCM push pipelines, AWS S3 storage, and automated ERP sync workers.",
+      "Optimized relational MySQL schemas, query performance, and modular frontend architecture using Next.js, React, TypeScript, Laravel, and Node.js.",
     ],
     tags: [
-      "REACT.JS",
       "NEXT.JS",
+      "REACT",
+      "TYPESCRIPT",
       "LARAVEL",
       "NODE.JS",
       "MYSQL",
-      "REST APIS",
-      "RBAC / JWT",
-      "DOCKER",
+      "SPATIE RBAC",
+      "AWS S3",
     ],
-    metricBadge: "25+ Enterprise Modules · High Scale",
+    metricBadge: "Enterprise ERP · BI · Mobile APIs",
   },
   {
-    id: "venpaa",
+    id: "onimta-ase",
     year: "2025",
-    period: "2025 · Production Platform",
-    role: "Venpaa Bookstore CRM & eCommerce Platform",
-    company: "Enterprise E-Commerce & Distribution Infrastructure",
+    period: "2025 · Promoted",
+    role: "Associate Software Engineer",
+    company: "Onimta Information Technology (Pvt) Ltd",
     iconType: "layers",
     summary:
-      "Engineered secure eCommerce infrastructure with PayHere Payment Gateway integration and dual backend microservices.",
+      "Promoted for end-to-end technical ownership across complex business modules, RESTful backend services, and real-time operational dashboards.",
     bullets: [
-      "Accelerated response times by 30% via dual backend microservices (Laravel & Node.js) communicating through REST APIs.",
-      "Built enterprise CRM platform with 25+ operational modules (Inventory, Procurement, Finance, Sales, Analytics).",
-      "Integrated PayHere Payment Gateway and automated transactional SMS/Email workflows.",
+      "Owned end-to-end delivery of core procurement, inventory control, sales invoicing, and financial ledger workflows across 22+ enterprise modules.",
+      "Designed standardized RESTful APIs with strict schema validation, JWT/Sanctum authentication, and interactive Swagger / OpenAPI 3 documentation.",
+      "Built dynamic print/PDF template pipelines, styled Excel exports, and real-time analytics dashboards for executive decision-making.",
     ],
     tags: [
-      "NEXT.JS",
       "REACT.JS",
-      "TAILWIND CSS",
+      "NEXT.JS",
+      "LARAVEL",
+      "EXPRESS.JS",
+      "REST APIS",
+      "OPENAPI 3",
+      "MYSQL",
+    ],
+    metricBadge: "Promoted 2025 · End-to-End Ownership",
+  },
+  {
+    id: "onimta-jse",
+    year: "2025",
+    period: "2025",
+    role: "Junior Software Engineer",
+    company: "Onimta Information Technology (Pvt) Ltd",
+    iconType: "building",
+    summary:
+      "Joined the engineering team to build production CRM, ERP, and e-commerce modules with clean UI architecture and reliable backend integrations.",
+    bullets: [
+      "Developed responsive frontend interfaces and reusable component libraries using React, TypeScript, and Tailwind CSS.",
+      "Implemented backend CRUD services, role-based access guards, and transactional email/SMS workflows across production client systems.",
+      "Collaborated closely with senior engineers on database design, code reviews, and production releases.",
+    ],
+    tags: [
+      "REACT.JS",
+      "TYPESCRIPT",
       "LARAVEL",
       "NODE.JS",
-      "PAYHERE API",
-      "MICROSERVICES",
+      "TAILWIND CSS",
+      "MYSQL",
     ],
-    metricBadge: "+30% Response Velocity · PayHere Gateway",
+    metricBadge: "Full-Time Engineering · Production Delivery",
   },
   {
     id: "intellect",
-    year: "2025",
-    period: "June 2024 – June 2025",
-    role: "Intern – Full-Stack Web Developer",
+    year: "2024–25",
+    period: "2024 – 2025",
+    role: "Software Engineering Intern",
     company: "Intellect Choice (Pvt) Ltd",
     iconType: "building",
     summary:
-      "Improved operational efficiency by 30% by automating reporting, CRUD workflows, and notification services across education platforms.",
+      "Completed industry internship automating reporting, CRUD workflows, and notification services across web and education platforms.",
     bullets: [
-      "Automated core workflows and email notification pipelines, boosting organizational efficiency by 30%.",
-      "Built interactive analytics dashboards enabling real-time administrative decision-making.",
-      "Maintained 99.9% data integrity during production database updates across high-traffic platforms.",
+      "Automated core operational workflows and email notification pipelines, boosting organizational efficiency by 30%.",
+      "Built interactive analytics dashboards enabling real-time administrative tracking and reporting.",
+      "Maintained 99.9% data integrity during production database updates across active client platforms.",
     ],
     tags: [
       "REACT.JS",
@@ -245,21 +269,21 @@ const EXPERIENCES: ExperienceItem[] = [
       "MYSQL",
       "CRUD AUTOMATION",
     ],
-    metricBadge: "+30% Operational Efficiency · 99.9% Integrity",
+    metricBadge: "+30% Efficiency · 99.9% Integrity",
   },
   {
     id: "cardiff",
     year: "2024",
-    period: "Graduated 2024",
+    period: "Completed 2024",
     role: "BSc (Hons) Software Engineering",
     company: "Cardiff Metropolitan University",
     iconType: "education",
     summary:
-      "Graduated with Second Class Honours (Division II) following Higher Diploma in Computing (2021–2023) with strong software architecture foundations.",
+      "Completed Honours Degree in Software Engineering (Second Class Honours, Division II) following HND in Computing (2021–2023) with strong architecture foundations.",
     bullets: [
-      "Second Class Honours (Division II) in Software Engineering; HND in Computing & Software Engineering (2021–2023).",
-      "Developed Samudra Distribution Management Platform and Web Hotel Reservation System with real-time room availability calendar.",
-      "Completed certified Full Stack Web Development courses at University of Moratuwa & Laravel masterclass at eLearning.lk.",
+      "Graduated with Second Class Honours (Division II) in Software Engineering after completing Higher Diploma in Computing (2021–2023).",
+      "Engineered capstone web systems covering distribution management and real-time hotel reservation workflows.",
+      "Completed industry-recognized Web Development & Laravel certifications alongside academic coursework.",
     ],
     tags: [
       "SOFTWARE ARCHITECTURE",
@@ -281,7 +305,9 @@ export function Experience() {
   const rightColRef = useRef<HTMLDivElement | null>(null);
   const timelineLineRef = useRef<HTMLDivElement | null>(null);
   const metricsBarRef = useRef<HTMLDivElement | null>(null);
-  const [expandedCardId, setExpandedCardId] = useState<string | null>("onimta");
+  const [expandedCardId, setExpandedCardId] = useState<string | null>(
+    "onimta-se",
+  );
 
   // Silky 60fps spring-smoothed entrance transition from Skills into Experience
   useEffect(() => {
