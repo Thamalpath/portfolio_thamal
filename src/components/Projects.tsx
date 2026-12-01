@@ -13,7 +13,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Play,
   Pause,
   CheckCircle2,
@@ -51,6 +50,7 @@ export interface ProjectItem {
     | "all"
     | "enterprise"
     | "ecommerce"
+    | "analytics"
     | "logistics"
     | "edtech"
     | "services";
@@ -244,268 +244,314 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
   },
   {
-    id: "samudra-distribution",
+    id: "stockpilot-web-inventory",
     number: "02",
-    title: "Samudra Distribution Web Application",
-    shortTitle: "Samudra Distribution Network",
-    category: "SUPPLY CHAIN & LOGISTICS",
-    categoryKey: "logistics",
-    role: "Full-Stack Software Engineer",
-    clientOrScope: "Nationwide Supply Chain & Distribution",
+    title: "StockPilot — Enterprise Multi-Branch Web Inventory & Supply Chain ERP",
+    shortTitle: "StockPilot Inventory ERP",
+    category: "ENTERPRISE INVENTORY & SUPPLY CHAIN ERP",
+    categoryKey: "enterprise",
+    role: "Full-Stack Software Engineer & System Architect",
+    clientOrScope: "Multi-Branch Warehousing, Retail & Distribution",
     summary:
-      "Centralized distribution management platform supporting real-time supply chain inventory tracking, order processing pipelines, and role-based administrative command dashboards.",
+      "Full-scale enterprise web inventory and supply chain ERP built with React 19, TypeScript, and Laravel 13, featuring an integrated API-key-powered AI Operations Chat Assistant. Unifies 22+ operational transaction workflows—spanning PO, QC inspection, GRN, inter-warehouse TGN/AGN transfers, product bundling, invoicing with credit-limit enforcement, and granular Spatie RBAC.",
+    previewImage: "/images/projects/stockpilot-3d-preview.png?v=3",
     techStack: [
-      "React.js",
-      "Laravel",
+      "React 19",
+      "TypeScript",
+      "Laravel 13 REST API",
+      "PHP 8.3",
       "MySQL",
-      "REST APIs",
-      "Tailwind CSS",
-      "RBAC",
-      "JWT",
+      "Vite 8",
+      "Tailwind CSS v4",
+      "Shadcn UI & Base UI",
+      "TanStack Table 8",
+      "Spatie RBAC 8",
+      "AI Chat (LLM API)",
+      "DomPDF & Maatwebsite Excel",
     ],
     metrics: [
-      { label: "Operations Streamline", value: "Centralized" },
-      { label: "Query Efficiency", value: "+40%" },
-      { label: "Security", value: "RBAC & JWT" },
-      { label: "Stock Visibility", value: "100% Real-Time" },
+      { label: "Transaction Modules", value: "22+ Workflows" },
+      { label: "Backend Services", value: "70+ Controllers" },
+      { label: "Print Documents", value: "24+ Templates" },
+      { label: "AI Chat Assist", value: "LLM API Key" },
     ],
     highlights: [
-      "Developed a centralized logistics platform coordinating warehouse inventory control, multi-depot order fulfillment, and operational dispatch reporting.",
-      "Automated supply chain workflows through live stock tracking, stock transfer validation, and regional administrative dashboards.",
-      "Designed secure RESTful APIs and restructured relational database schemas with strategic indexing, drastically improving query throughput.",
-      "Engineered modular, reusable React design system components facilitating rapid feature expansion across administrative tiers.",
+      "Architected an end-to-end procurement and quality pipeline: Purchase Orders (PO), Shipment Acknowledgements, Quality Control (QC) inspection notes, Goods Receive Notes (GRN), and Supplier Return Notes (SRN).",
+      "Engineered multi-warehouse logistics with Transfer Goods Notes (TGN), Proforma TGN, security Gate Pass Notes, Showroom Requests, and toggleable Accept Goods Notes (AGN) for destination verification.",
+      "Built advanced stock operations including Add/Reduce Stock Adjustments, Open Stock onboarding, Product Discard write-offs, Product Bargain approvals, Bundle Register & Issued Kits, and Product-to-Product SKU conversions.",
+      "Developed complete commercial billing and ledger workflows: Quotations convertible to Sales Invoices with automated customer credit-limit checks, Advance Payments, Customer Receipts (Cash/Card/Bank/Cheque), Payment Vouchers, and Opening Balances.",
+      "Integrated a permission-gated AI Chat Assistant directly in the Laravel backend via configurable LLM API keys, grounded in StockPilot's operational workflows to guide users step-by-step inside the app.",
+      "Implemented persistent Unsaved Draft Sessions across open forms, Day-End processing, domain-based merchant branding, Desktop Device registration, visual privilege-tree RBAC via Spatie Permission 8, and full Activity Audit Logs.",
     ],
     architectureOverview:
-      "Client-server architecture leveraging React single-page interface with centralized state management, connecting to a normalized Laravel MySQL backend with automated database transactional rollbacks.",
+      "Modular client-server enterprise architecture: a React 19 + TypeScript + Vite 8 SPA powered by TanStack Table, Base UI, and Tailwind CSS v4 communicating with a Laravel 13 (PHP 8.3) Sanctum REST API across 70+ controllers with Spatie Permission 8 RBAC, DomPDF/Excel reporting, and an isolated Laravel AI assistant service connected via configurable LLM API keys.",
     mockupType: "distribution",
-    liveUrl: "https://github.com/Thamalpath",
     githubUrl: "https://github.com/Thamalpath",
+    modules: [
+      {
+        title: "Master Catalog, Pricing & Barcode Pool",
+        category: "Master Files",
+        features: [
+          "Product master with SKU/code generation, barcode scanning, variants (sizes, colors, style codes), and reorder-level alerts.",
+          "Style Code Batch Edit for updating pricing and attributes across grouped product designs simultaneously.",
+          "Pre-generated Barcode Pool, multi-tier Price Levels (Retail, Wholesale, Distributor, VIP), and global Product Settings.",
+          "Centralized Customer (credit limits & credit periods), Supplier (payment terms & secondary vendors), Location, and Employee directories.",
+        ],
+      },
+      {
+        title: "Procurement, QC & Goods Receiving",
+        category: "Supply Chain",
+        features: [
+          "Purchase Orders (PO) with draft saving, multi-stage approvals, PDF printing, and automated supplier emailing.",
+          "Configurable Shipment Acknowledgement and Quality Control (QC) Notes recording accepted vs. rejected counts.",
+          "Goods Receive Notes (GRN) auto-populated from approved POs with real-time stock updates, weighted cost averages, and direct-TGN support.",
+          "Supplier Return Notes (SRN) and Product-to-Be-Return tracking with automatic stock and payable adjustments.",
+        ],
+      },
+      {
+        title: "Multi-Warehouse Transfers & Dispatch",
+        category: "Logistics",
+        features: [
+          "Transfer Goods Notes (TGN) and Proforma TGN managing source-to-destination stock movement with In-Transit tracking.",
+          "Toggleable Accept Goods Notes (AGN) requiring destination warehouse inspection before stock enters active balance.",
+          "Printable Gate Pass Notes for vehicle dispatch security and Showroom Requests for retail branch replenishment.",
+          "Stock Issue and Stock Received tracking for internal departmental and multi-location operations.",
+        ],
+      },
+      {
+        title: "Stock Control, Bundles & Conversions",
+        category: "Inventory Operations",
+        features: [
+          "Stock Adjustments and Add/Reduce Stock reconciliation with discrepancy reason codes and Open Stock onboarding.",
+          "Bundle Register and Bundled Product Issue for assembling multi-SKU combos and gift/hardware kits.",
+          "Product-to-Product Transfer converting bulk SKUs into retail packs with full ledger traceability.",
+          "Product Discard write-offs with managerial sign-off and Product Bargain negotiated discount approvals.",
+        ],
+      },
+      {
+        title: "Sales, Invoicing & Financial Ledgers",
+        category: "Payments & Billing",
+        features: [
+          "Formal Quotations with validity tracking and one-click conversion into commercial Sales Invoices.",
+          "Sales Invoices supporting A4 and thermal receipt print views with real-time customer credit-limit validation.",
+          "Advance Payments, Customer Receipts (Cash, Card, Bank Transfer, Cheque allocation), and Supplier Payment Vouchers.",
+          "Customer & Supplier Opening Balances, Creditor Statements, Inventory Reports, and Excel/PDF exports.",
+        ],
+      },
+      {
+        title: "AI Chat Assistant, RBAC & Platform UX",
+        category: "Security & AI",
+        features: [
+          "Built-in permission-gated AI Chat Assistant handled via Laravel's AI service and configurable LLM API keys for step-by-step workflow guidance.",
+          "Visual privilege-tree Role-Based Access Control (Spatie Permission 8) with Users, Roles, and fine-grained Permission matrices.",
+          "Persistent Unsaved Sessions draft bar, Day-End modal, Desktop Device registration, and Light/Dark theme switching.",
+          "Domain-based Merchant Branding, configurable operational flags (AGN / Acknowledgement), and comprehensive Activity Logs.",
+        ],
+      },
+    ],
   },
   {
-    id: "hotel-reservation-system",
+    id: "reporthub-crm-bi",
     number: "03",
-    title: "Web Hotel Reservation & Guest Booking Engine",
-    shortTitle: "Web Hotel Reservation System",
-    category: "HOSPITALITY & BOOKING ENGINE",
-    categoryKey: "enterprise",
-    role: "Full-Stack Web Developer",
-    clientOrScope: "Hospitality Resort & Property Network",
+    title: "ReportHub — Enterprise CRM Business Intelligence & Dynamic Reporting Platform",
+    shortTitle: "ReportHub BI & Analytics",
+    category: "BUSINESS INTELLIGENCE & REPORTING",
+    categoryKey: "analytics",
+    role: "Full-Stack Software Engineer & System Architect",
+    clientOrScope: "MyRewards CRM Analytics & Multi-Industry BI",
+    previewImage: "/images/projects/reporthub-3d-preview.png?v=3",
     summary:
-      "High-concurrency hotel reservation platform featuring an interactive real-time room availability matrix, automated conflict resolution, and end-to-end guest reservation workflows.",
+      "Modern business intelligence and dynamic reporting suite built with Next.js 16, React 19, TypeScript, and Laravel 11 for MyRewards CRM. Combines a custom SQL query builder, parameterized report designer, natural-language AI report generator, interactive Recharts visualizations, full print/watermark studio, and styled Excel workbook exports.",
     techStack: [
-      "React.js",
-      "Laravel",
-      "MySQL",
-      "REST APIs",
-      "Tailwind CSS",
-      "Axios",
-    ],
-    metrics: [
-      { label: "Booking Conflicts", value: "0% Overlap" },
-      { label: "Calendar Sync", value: "Real-Time" },
-      { label: "Device Coverage", value: "Mobile & 4K" },
-      { label: "API Latency", value: "< 120ms" },
-    ],
-    highlights: [
-      "Engineered an interactive room booking platform supporting room tier availability, guest profile management, and administrative booking management.",
-      "Implemented a real-time room availability calendar with instant conflict avoidance algorithms preventing concurrent booking collisions.",
-      "Integrated secure RESTful APIs bridging customer reservation portals with back-office housekeeping and accounting systems.",
-      "Delivered responsive, accessible React.js interfaces ensuring effortless booking flows across smartphones, tablets, and desktop workstations.",
-    ],
-    architectureOverview:
-      "Layered REST architecture with asynchronous calendar state polling, rate-limiting locks during checkout reservation holds, and transactional database integrity checks.",
-    mockupType: "hotel",
-    liveUrl: "https://github.com/Thamalpath",
-    githubUrl: "https://github.com/Thamalpath",
-  },
-  {
-    id: "smart-school-system",
-    number: "04",
-    title: "Smart School Academic & Institutional Management System",
-    shortTitle: "Smart School Management System",
-    category: "EDTECH & ACADEMIC PLATFORM",
-    categoryKey: "edtech",
-    role: "Full-Stack Developer",
-    clientOrScope: "Education Institute & Campus Operations",
-    summary:
-      "Comprehensive institutional management platform orchestrating student records, daily attendance tracking, academic administration, and real-time performance analytics dashboards.",
-    techStack: [
-      "React.js",
-      "Express.js",
-      "Node.js",
-      "Tailwind CSS",
-      "MySQL",
-      "Chart.js",
-    ],
-    metrics: [
-      { label: "Data Integrity", value: "99.9%" },
-      { label: "Admin Reporting", value: "Instantaneous" },
-      { label: "Role Tiers", value: "Multi-Level RBAC" },
-      { label: "Analytics", value: "Live Radar & Trends" },
-    ],
-    highlights: [
-      "Engineered institutional software supporting automated attendance logging, student academic history, teacher assignments, and course catalogs.",
-      "Built interactive analytics dashboards providing real-time visual insights into student performance percentiles and campus operations.",
-      "Constructed multi-tier approval workflows and secure data validation layers to safeguard sensitive academic and financial records.",
-      "Collaborated within an Agile team environment utilizing Git version control, continuous peer code reviews, and modular component separation.",
-    ],
-    architectureOverview:
-      "Node.js & Express RESTful API back-plane integrated with normalized MySQL tables, supporting token-authenticated sessions and high-performance analytical aggregates.",
-    mockupType: "school",
-    liveUrl: "https://github.com/Thamalpath",
-    githubUrl: "https://github.com/Thamalpath",
-  },
-  {
-    id: "multi-tenant-pms",
-    number: "05",
-    title: "Enterprise Multi-Tenant Hotel & Villa Booking Platform",
-    shortTitle: "Multi-Tenant Villa PMS",
-    category: "MULTI-TENANT SAAS & PMS",
-    categoryKey: "enterprise",
-    role: "Software Engineer (Onimta IT)",
-    clientOrScope: "Enterprise Multi-Property SaaS Client",
-    summary:
-      "Multi-tenant property management platform architected for boutique hotels and villa networks, supporting tenant isolation, automated invoicing, and live occupancy grids.",
-    techStack: [
-      "Next.js",
-      "React.js",
+      "Next.js 16 (App Router)",
+      "React 19",
       "TypeScript",
-      "Laravel",
-      "PostgreSQL",
-      "Docker",
-      "Tailwind CSS",
-    ],
-    metrics: [
-      { label: "Tenant Isolation", value: "Row-Level Security" },
-      { label: "Property Scale", value: "Multi-Chain" },
-      { label: "Concurrency", value: "High-Throughput" },
-      { label: "Invoice Engine", value: "Automated PDF/SMS" },
-    ],
-    highlights: [
-      "Delivered multi-tenant property management architecture allowing property managers to orchestrate independent hotel and villa portfolios.",
-      "Implemented a dynamic rate calculation engine with seasonal modifiers, room category pricing, and automated invoice dispatches.",
-      "Strengthened tenant isolation and data protection through Row-Level Security policies and scoped JWT authorization guards.",
-      "Containerized microservices using Docker for streamlined testing, environment parity, and CI/CD deployment pipelines.",
-    ],
-    architectureOverview:
-      "Multi-tenant database schema architecture with shared database and isolated tenant schemas, powered by Next.js frontends and Laravel API services.",
-    mockupType: "pms",
-    liveUrl: "https://github.com/Thamalpath",
-    githubUrl: "https://github.com/Thamalpath",
-  },
-  {
-    id: "financial-analytics-intelligence",
-    number: "06",
-    title: "Financial Analytics & Inventory Intelligence Dashboard",
-    shortTitle: "Financial Analytics Engine",
-    category: "BUSINESS INTELLIGENCE & ANALYTICS",
-    categoryKey: "enterprise",
-    role: "Full-Stack Web Developer",
-    clientOrScope: "Enterprise Retail Operations & C-Suite Suite",
-    summary:
-      "Real-time executive business intelligence suite delivering sales velocity forecasting, inventory turnover metrics, and audit-ready financial reporting modules.",
-    techStack: [
-      "React.js",
-      "TypeScript",
-      "Node.js",
-      "Chart.js",
+      "Laravel 11 REST API",
+      "PHP 8.2",
       "MySQL",
-      "Tailwind CSS",
-      "WebSockets",
+      "Tailwind CSS v4",
+      "Recharts 3",
+      "Framer Motion",
+      "Spatie RBAC 6",
+      "ExcelJS & Maatwebsite Excel",
+      "AI Reports & Chat (LLM API)",
     ],
     metrics: [
-      { label: "Data Refresh", value: "Real-Time WebSocket" },
-      { label: "Reporting Speed", value: "Sub-Second" },
-      { label: "Audit Accuracy", value: "100% Reconciled" },
-      { label: "Chart Render", value: "60 FPS Hardware GPU" },
+      { label: "Report Engine", value: "Dynamic SQL" },
+      { label: "AI Analytics", value: "NL to Charts" },
+      { label: "Export Suite", value: "Styled Excel & Print" },
+      { label: "Access Control", value: "Spatie RBAC" },
     ],
     highlights: [
-      "Built real-time telemetry dashboards reporting daily sales volume, product category profit margins, and inventory restocking triggers.",
-      "Engineered automated export microservices compiling audit-ready balance sheets, revenue breakdowns, and tax summaries.",
-      "Implemented high-density SVG sparklines and interactive Chart.js visualizations with customizable timeframe filters.",
-      "Integrated WebSocket channels for instant push updates when large warehouse bulk orders or sales transactions clear.",
+      "Engineered a natural-language AI Report Generator allowing executives to ask business questions in plain English and dynamically render interactive Recharts visualizations and tabular breakdowns.",
+      "Built a syntax-highlighted SQL Query Builder and Parameterized Report Designer supporting custom report groups, dynamic filter attributes, saved layout designs, and instant route-bound report views.",
+      "Developed specialized retail and financial dashboards including POS Sales Summaries, POS Collection Summaries, Monthly Purchase Charts, Product Stock Reports, and Customer/Transaction drilldowns.",
+      "Created a full Document Print Preview & Export Studio featuring Page Setup toolbars, Zoom controls, customizable Watermark image uploads, and multi-sheet styled Excel exports via ExcelJS and Maatwebsite Excel.",
+      "Integrated a permission-gated, rate-limited AI Analytics Chat Assistant with contextual prompt suggestions and Markdown formatting powered by configurable LLM API keys.",
+      "Implemented multi-industry authentication with Laravel Sanctum 4 and granular Spatie Permission 6 RBAC governing users, roles, custom permissions, queries, reports, and print settings.",
     ],
     architectureOverview:
-      "Event-driven WebSocket stream combined with cached MySQL aggregation queries, optimizing dashboard load latency to under 180ms.",
+      "Decoupled business intelligence architecture: a Next.js 16 (App Router) + React 19 + TypeScript frontend featuring Recharts 3, Framer Motion, and client-side ExcelJS styling connected to a versioned Laravel 11 (`/api/v1`) Sanctum REST API with Spatie Permission 6 RBAC, parameterized SQL execution, and isolated Laravel AI report & chat services.",
     mockupType: "analytics",
-    liveUrl: "https://github.com/Thamalpath",
-    githubUrl: "https://github.com/Thamalpath",
+    modules: [
+      {
+        title: "Dynamic SQL Query & Report Builder",
+        category: "Report Engine",
+        features: [
+          "Syntax-highlighted SQL Query Editor with parameterized execution and instant tabular result previews.",
+          "Reusable Report Attributes with dynamic option endpoints for searchable multi-filter report inputs.",
+          "Hierarchical Report Groups dynamically populating the navigation sidebar per user role.",
+          "Per-report visual layout and design persistence (`PUT /reports/{report}/design`) with route-based report rendering.",
+        ],
+      },
+      {
+        title: "AI Report Generator & Chat Assistant",
+        category: "AI Intelligence",
+        features: [
+          "Natural-language AI Report page transforming business questions into dynamic Recharts charts and structured tables.",
+          "Permission-gated, rate-limited AI Chat Assistant widget with smart prompt suggestions and rich Markdown output.",
+          "Isolated Laravel AI services (`AiReportService` & `AiChatController`) configured via LLM API keys.",
+          "Seamless integration with live sales, purchase, customer, and inventory analytics.",
+        ],
+      },
+      {
+        title: "Executive Dashboards & Retail Analytics",
+        category: "Analytics",
+        features: [
+          "Executive dashboard with KPI stat cards and interactive Recharts revenue trend charts.",
+          "Dedicated POS Sales Summary and POS Collection Summary views for multi-tender retail auditing.",
+          "Monthly Purchase Summary charts and real-time Product Stock Reports with debounced filter suggestions.",
+          "Drilldown views across Sales, Purchases, Products, and CRM Customers with server-side pagination.",
+        ],
+      },
+      {
+        title: "Print Preview Studio & Styled Excel Exports",
+        category: "Publishing & Export",
+        features: [
+          "Interactive Document Preview modal with Page Setup, Zoom, Navigation, and Page Background toolbars.",
+          "Centralized Print Settings with custom Watermark image upload, preview, and deletion endpoints.",
+          "Formatted Excel workbook generation combining client-side ExcelJS / xlsx-js-style and backend Maatwebsite Excel.",
+          "Light and Dark theme persistence with smooth Framer Motion transitions.",
+        ],
+      },
+      {
+        title: "Multi-Industry Auth & Granular RBAC",
+        category: "Security",
+        features: [
+          "Multi-industry login flow secured via Laravel Sanctum 4 bearer token authentication.",
+          "Full User, Role, and Permission management screens with assignable-permission matrices and instant role sync.",
+          "Route-level and API-middleware permission guards covering queries, attributes, report groups, reports, and print settings.",
+          "Dedicated Access Denied handling and role-filtered dynamic sidebar navigation.",
+        ],
+      },
+    ],
   },
   {
-    id: "notification-reporting-microservice",
-    number: "07",
-    title: "Automated Notification & Reporting Microservice",
-    shortTitle: "Automation & Notification Engine",
-    category: "AUTOMATION & CLOUD WORKFLOWS",
-    categoryKey: "services",
-    role: "Full-Stack Web Developer (Intellect Choice)",
-    clientOrScope: "Distributed Background Service Architecture",
+    id: "venpa-online-api",
+    number: "04",
+    title: "Venpaa Online — Omnichannel E-Commerce & Mobile Application REST API",
+    shortTitle: "Venpaa Commerce & Mobile API",
+    category: "E-COMMERCE & MOBILE API",
+    categoryKey: "ecommerce",
+    role: "Lead Backend Engineer & API Architect",
+    clientOrScope: "Venpaa Web Storefront & Mobile Apps (iOS / Android)",
+    previewImage: "/images/projects/venpaa-api-3d-preview.png?v=1",
     summary:
-      "High-throughput automation engine that improved operational efficiency by 30% through automated batch reporting, CRUD workflows, and transactional notification dispatches.",
+      "High-throughput Node.js & Express 5 REST API powering Venpaa's online bookstore/retail storefront and native iOS/Android mobile applications. Unifies 31+ versioned API domains and 43 Sequelize MySQL models with PayHere, Mintpay, and Koko payment orchestration, Google & Apple Sign-In, Firebase Cloud Messaging push alerts, AWS S3 media storage, and automated dual-database ERP synchronization.",
     techStack: [
       "Node.js",
-      "Express.js",
+      "Express 5",
+      "Sequelize ORM",
       "MySQL",
-      "REST APIs",
-      "Swagger",
-      "cron",
-      "Docker",
+      "Zod 4",
+      "JWT Auth",
+      "Google & Apple Sign-In",
+      "PayHere · Mintpay · Koko",
+      "Firebase Admin (FCM)",
+      "AWS S3",
+      "Nodemailer & SMS",
+      "Swagger / OpenAPI 3",
+      "Node-Cron",
+      "PM2",
     ],
     metrics: [
-      { label: "Operational Gain", value: "+30% Velocity" },
-      { label: "Notification SLA", value: "99.98% Delivered" },
-      { label: "API Spec", value: "Swagger OpenAPI" },
-      { label: "Batch Scale", value: "10k+ Daily" },
+      { label: "API Domains", value: "31+ REST Modules" },
+      { label: "Data Schema", value: "43 MySQL Models" },
+      { label: "Payment Rails", value: "PayHere · Mintpay · Koko" },
+      { label: "Background Ops", value: "ERP Sync & Cron Jobs" },
     ],
     highlights: [
-      "Automated complex institutional reporting, scheduled data rollups, and bulk email/SMS notification dispatches across platforms.",
-      "Designed resilient background queue workers with exponential backoff retries, ensuring zero dropped transactional messages.",
-      "Documented all public and internal REST endpoints using Swagger OpenAPI standards, simplifying cross-team developer integration.",
-      "Containerized microservices within Docker configurations for consistent cloud deployment and horizontal auto-scaling.",
+      "Architected 31+ versioned /api/v1 REST endpoints with standardized JSON response envelopes, Zod 4 request validation, and interactive Swagger / OpenAPI 3 documentation (/api/docs).",
+      "Engineered multi-gateway payment processing integrating PayHere, Mintpay (BNPL), Koko (BNPL), and Cash on Delivery (COD) with server-to-server webhook verification, dynamic COD value charges, and courier weight-based shipping calculations.",
+      "Implemented omnichannel authentication supporting Email & Phone OTP verification, JWT sessions, Google Sign-In, Apple Sign-In, email change verification, password reset, and account deactivation.",
+      "Built an automated dual-database ERP synchronization engine (node-cron) keeping online catalog, live stock levels, pricing, and discounts continuously synced with the source ERP/POS database.",
+      "Integrated Firebase Cloud Messaging (FCM) multi-device push notifications, abandoned cart expiry alerts, back-in-stock request notifications, transactional SMTP emails, SMS alerts, AWS S3 media storage, and mobile app force-update version control.",
     ],
     architectureOverview:
-      "Asynchronous Node.js microservice architecture with cron job dispatchers, worker queues, and connection-pooled MySQL persistence.",
+      "Modular Node.js / Express 5 backend managed via PM2 with a 43-table Sequelize MySQL schema, dedicated source-to-online ERP sync service, multi-provider payment webhook handlers (PayHere, Mintpay, Koko), Firebase Admin FCM push pipeline, AWS S3 media utilities, and four independent node-cron background workers for ERP sync, discount expiry, cart reminders, and back-in-stock alerts.",
     mockupType: "microservice",
-    liveUrl: "https://github.com/Thamalpath",
-    githubUrl: "https://github.com/Thamalpath",
-  },
-  {
-    id: "rbac-identity-gateway",
-    number: "08",
-    title: "Enterprise RBAC & Identity Security Gateway",
-    shortTitle: "Enterprise Identity Gateway",
-    category: "CYBERSECURITY & ACCESS CONTROL",
-    categoryKey: "services",
-    role: "Backend Software Engineer (Onimta IT)",
-    clientOrScope: "Centralized Microservices Security Hub",
-    summary:
-      "Robust identity authentication gateway and Role-Based Access Control architecture protecting 25+ enterprise microservices with cryptographic token validation and audit logging.",
-    techStack: [
-      "Laravel",
-      "Node.js",
-      "JWT",
-      "RESTful APIs",
-      "MySQL",
-      "Redis",
-      "Postman",
+    modules: [
+      {
+        title: "Omnichannel Auth & Social Sign-In",
+        category: "Identity & Security",
+        features: [
+          "JWT Bearer authentication with bcrypt password hashing, profile management, and account deactivation endpoints.",
+          "Native Google Sign-In (google-auth-library) and Apple Sign-In (apple-signin-auth) flows for web, iOS, and Android clients.",
+          "Public Email & Phone OTP registration, Email Verification, Email Change confirmation, and Password Reset workflows.",
+          "Zod 4 schema validation, centralized error-handling middleware, and normalized JSON response envelopes.",
+        ],
+      },
+      {
+        title: "Multi-Gateway Payments, BNPL & COD",
+        category: "Payments & Checkout",
+        features: [
+          "Full PayHere integration with server-to-server notify webhooks plus return and cancel callback handlers.",
+          "Mintpay and Koko Buy-Now-Pay-Later (BNPL) checkout orchestration with asynchronous backend response verification.",
+          "Cash on Delivery (COD) management with configurable value-based fee tiers (CodValueCharge) and courier weight shipping rules (CourierWeightCharge).",
+          "Coupon validation & usage tracking (CouponUsage), Gift Receiver delivery details, and Customer Loyalty Points accrual.",
+        ],
+      },
+      {
+        title: "Catalog, Dynamic Pricing & Storefront CMS",
+        category: "Commerce Catalog",
+        features: [
+          "Rich product catalog APIs spanning Departments, Categories, Subcategories, Authors, Publishers, Book Types, and Languages.",
+          "Product enrichment pipeline dynamically attaching live StockMaster balances, multi-image galleries, ratings, and active discounts.",
+          "CMS endpoints powering homepage Carousels, promotional Banners, Custom Navigation items, Curated Sections, and Featured Authors/Publishers.",
+          "Customer product Reviews, Contact Us submissions, and Website Details configuration APIs.",
+        ],
+      },
+      {
+        title: "Cart, Wishlist, Pick & Collect & Orders",
+        category: "Order Lifecycle",
+        features: [
+          "Persistent multi-device Shopping Cart and Wishlist management synchronized across web and mobile sessions.",
+          "End-to-end Checkout, Pending Order recovery, Order history tracking, and saved Shipping Address book management.",
+          "Pick & Collect in-store pickup workflow allowing customers to reserve items at designated branch locations.",
+          "Back-in-Stock Request subscriptions allowing shoppers to register for automated restock alerts on out-of-stock SKUs.",
+        ],
+      },
+      {
+        title: "Dual-Database ERP Sync & Cron Automation",
+        category: "Background Workers",
+        features: [
+          "Incremental source-to-online ERP synchronization engine (syncService & SyncState) bridging POS/ERP master data and stock balances.",
+          "Automated Discount Expiry cron worker (discountJobs) toggling promotional pricing and recording ProductDiscountLog audit trails.",
+          "Scheduled Stock Request worker (stockRequestJobs) detecting replenished SKUs and dispatching restock alerts.",
+          "Automated Cart Expiry notifier (cartExpiryNotifier) and scheduled notification jobs powered by node-cron.",
+        ],
+      },
+      {
+        title: "Push Notifications, AWS S3 & Mobile Ops",
+        category: "Mobile & Cloud",
+        features: [
+          "Firebase Cloud Messaging (FCM) via firebase-admin with multi-device token registry (DeviceToken) and delivery audit logs (NotificationLog).",
+          "Multi-channel Transactional Email (Nodemailer SMTP) and SMS OTP/order notification services.",
+          "Mobile App Version Control API (AppVersion) enforcing minimum supported builds and update prompts across iOS and Android.",
+          "AWS S3 media asset management (@aws-sdk/client-s3), Swagger / OpenAPI 3 live docs (/api/docs), and PM2 production cluster configuration.",
+        ],
+      },
     ],
-    metrics: [
-      { label: "Protected Modules", value: "25+ Platforms" },
-      { label: "Data Integrity", value: "99.9% Uptime" },
-      { label: "Token Cryptography", value: "RSA JWT" },
-      { label: "Audit Footprint", value: "100% Logged" },
-    ],
-    highlights: [
-      "Strengthened application security across multiple enterprise platforms by implementing granular Role-Based Access Control (RBAC).",
-      "Constructed JWT token verification middleware with automated refresh cycles, token revocation blacklists, and rate-limiting safeguards.",
-      "Implemented tamper-proof audit trails logging sensitive data mutations with user ID, timestamp, and client network fingerprinting.",
-      "Validated end-to-end security postures through automated Postman API integration suites and security penetration tests.",
-    ],
-    architectureOverview:
-      "Centralized stateless authentication gateway with fast in-memory Redis session token caching, validating bearer tokens before forwarding requests to internal services.",
-    mockupType: "security",
-    liveUrl: "https://github.com/Thamalpath",
-    githubUrl: "https://github.com/Thamalpath",
   },
 ];
 
@@ -514,11 +560,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
 // ============================================================================
 const CATEGORY_TABS = [
   { key: "all", label: "ALL PROJECTS" },
-  { key: "enterprise", label: "ENTERPRISE" },
   { key: "ecommerce", label: "ECOMMERCE & CRM" },
-  { key: "logistics", label: "SUPPLY CHAIN" },
-  { key: "edtech", label: "EDTECH" },
-  { key: "services", label: "MICROSERVICES" },
+  { key: "enterprise", label: "ENTERPRISE ERP" },
+  { key: "analytics", label: "BI & ANALYTICS" },
 ] as const;
 
 // ============================================================================
@@ -529,20 +573,12 @@ function getProjectDomain(item: ProjectItem): string {
     case "venpaa-crm-ecommerce":
     case "venpaa-erp":
       return "web.venpaa.lk";
-    case "samudra-distribution":
-      return "logistics.samudra.lk";
-    case "hotel-reservation-system":
-      return "resort.bookingengine.lk";
-    case "smart-school-system":
-      return "campus.smartschool.edu";
-    case "multi-tenant-pms":
-      return "pms.luxuryvillas.cloud";
-    case "financial-analytics-intelligence":
-      return "telemetry.analytics.internal";
-    case "notification-reporting-microservice":
-      return "api.microservices.cloud";
-    case "rbac-identity-gateway":
-      return "auth.gateway.internal";
+    case "stockpilot-web-inventory":
+      return "spilot.onimtaitsl.com";
+    case "reporthub-crm-bi":
+      return "spreports.onimtaitsl.com";
+    case "venpa-online-api":
+      return "api.venpaa.lk";
     default:
       return `${item.id}.cloud`;
   }
@@ -852,47 +888,72 @@ function ProjectMockupVisual({
 
       case "distribution":
         return (
-          <div className="relative w-full h-full p-3 flex flex-col justify-between bg-linear-to-b from-[#041122] to-[#010611] overflow-hidden select-none">
-            <div className="flex items-center justify-between text-[8px] font-mono border-b border-sky-500/20 pb-2">
-              <span className="flex items-center gap-1.5 text-sky-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
-                SAMUDRA DISTRIBUTION · LOGISTICS MAP
+          <div className="relative w-full h-full p-3.5 sm:p-4 flex flex-col justify-between bg-[#f8fafc] text-slate-800 overflow-hidden select-none">
+            {/* Clean Light-Theme StockPilot Header */}
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2 shrink-0">
+              <div>
+                <h4 className="text-xs sm:text-sm font-black text-slate-900 font-montserrat tracking-tight">
+                  StockPilot <span className="text-blue-600">ERP</span>
+                </h4>
+                <p className="text-[8px] sm:text-[9px] text-slate-500 font-semibold">
+                  Multi-Warehouse Inventory &amp; Supply Chain
+                </p>
+              </div>
+              <span className="text-[8px] sm:text-[9px] font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
+                AI COPILOT
               </span>
-              <span className="text-zinc-500">RBAC SECURED</span>
             </div>
 
-            {/* Supply Chain Node Map */}
-            <div className="relative h-14 w-full bg-[#02050e] rounded border border-sky-500/20 my-1.5 flex items-center justify-between px-3 overflow-hidden">
-              <div className="relative z-10 flex flex-col items-center">
-                <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
-                <span className="text-[7px] font-mono text-zinc-300 mt-1">
-                  HQ DEPOT
+            {/* Supply Chain Pipeline Flow */}
+            <div className="bg-white border border-slate-200 rounded-xl p-2.5 my-1.5 shadow-xs">
+              <p className="text-[7.5px] sm:text-[8px] font-mono font-bold text-slate-500 uppercase tracking-wider mb-2">
+                END-TO-END INVENTORY PIPELINE
+              </p>
+              <div className="flex items-center justify-between gap-1 text-[8px] sm:text-[9px] font-mono font-bold">
+                <span className="px-2 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
+                  PO
                 </span>
-              </div>
-              <div className="flex-1 h-0.5 bg-linear-to-r from-sky-400 via-sky-300 to-blue-500 mx-2 relative overflow-hidden">
-                <div className="absolute inset-0 bg-white/70 animate-[move-right_2s_linear_infinite] w-1/3" />
-              </div>
-              <div className="relative z-10 flex flex-col items-center">
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_8px_#0ea5e9]" />
-                <span className="text-[7px] font-mono text-zinc-300 mt-1">
-                  REGIONAL
+                <span className="text-slate-400">→</span>
+                <span className="px-2 py-1 rounded-md bg-sky-50 text-sky-700 border border-sky-200">
+                  QC
                 </span>
-              </div>
-              <div className="flex-1 h-0.5 bg-linear-to-r from-blue-500 via-sky-400 to-emerald-400 mx-2 relative overflow-hidden">
-                <div className="absolute inset-0 bg-white/70 animate-[move-right_2s_linear_infinite_0.5s] w-1/3" />
-              </div>
-              <div className="relative z-10 flex flex-col items-center">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
-                <span className="text-[7px] font-mono text-zinc-300 mt-1">
-                  OUTLET
+                <span className="text-slate-400">→</span>
+                <span className="px-2 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  GRN
+                </span>
+                <span className="text-slate-400">→</span>
+                <span className="px-2 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200">
+                  TGN / AGN
                 </span>
               </div>
             </div>
 
-            {/* Metrics summary */}
-            <div className="flex items-center justify-between text-[7.5px] font-mono text-zinc-400 bg-[#030919] px-2 py-1 rounded border border-sky-500/15">
-              <span>INVENTORY DISPATCH: 100%</span>
-              <span className="text-sky-300">QUERY VELOCITY: +40%</span>
+            {/* Key Capabilities Grid */}
+            <div className="grid grid-cols-3 gap-2">
+              <div className="bg-white border border-slate-200 rounded-lg p-2 shadow-xs">
+                <p className="text-[7px] font-mono font-bold text-slate-500 uppercase">
+                  WORKFLOWS
+                </p>
+                <p className="text-xs sm:text-sm font-black text-slate-900 font-montserrat mt-0.5">
+                  22+
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-lg p-2 shadow-xs">
+                <p className="text-[7px] font-mono font-bold text-slate-500 uppercase">
+                  PRINT DOCS
+                </p>
+                <p className="text-xs sm:text-sm font-black text-blue-700 font-montserrat mt-0.5">
+                  24+
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-lg p-2 shadow-xs">
+                <p className="text-[7px] font-mono font-bold text-slate-500 uppercase">
+                  API LAYER
+                </p>
+                <p className="text-xs sm:text-sm font-black text-slate-900 font-montserrat mt-0.5">
+                  70+
+                </p>
+              </div>
             </div>
           </div>
         );
@@ -983,6 +1044,76 @@ function ProjectMockupVisual({
         );
 
       case "analytics":
+        return (
+          <div className="relative w-full h-full p-3.5 sm:p-4 flex flex-col justify-between bg-[#f8fafc] text-slate-800 overflow-hidden select-none">
+            {/* Clean Light-Theme ReportHub Header */}
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2 shrink-0">
+              <div>
+                <h4 className="text-xs sm:text-sm font-black text-slate-900 font-montserrat tracking-tight">
+                  ReportHub <span className="text-blue-600">BI</span>
+                </h4>
+                <p className="text-[8px] sm:text-[9px] text-slate-500 font-semibold">
+                  MyRewards CRM Analytics &amp; Dynamic Reporting
+                </p>
+              </div>
+              <span className="text-[8px] sm:text-[9px] font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
+                AI REPORTS
+              </span>
+            </div>
+
+            {/* Dynamic Bar Visualization */}
+            <div className="bg-white border border-slate-200 rounded-xl p-2.5 my-1.5 shadow-xs flex-1 flex flex-col justify-between">
+              <div className="flex items-center justify-between text-[7.5px] sm:text-[8px] font-mono font-bold text-slate-500 uppercase">
+                <span>DYNAMIC SQL &amp; POS ANALYTICS</span>
+                <span className="text-blue-600">RECHARTS 3</span>
+              </div>
+              <div className="flex items-end justify-between gap-1.5 h-14 pt-2">
+                {[42, 68, 56, 84, 76, 94, 88].map((height, i) => (
+                  <div
+                    key={i}
+                    className="flex-1 flex flex-col items-center justify-end h-full"
+                  >
+                    <div
+                      style={{ height: `${height}%` }}
+                      className={`w-full rounded-t-sm ${
+                        i >= 5 ? "bg-blue-600" : "bg-sky-400/80"
+                      }`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Capabilities Footer */}
+            <div className="grid grid-cols-3 gap-2">
+              <div className="bg-white border border-slate-200 rounded-lg p-1.5 text-center shadow-xs">
+                <p className="text-[7px] font-mono font-bold text-slate-500 uppercase">
+                  QUERY
+                </p>
+                <p className="text-[10px] sm:text-xs font-black text-slate-900 font-montserrat">
+                  SQL Builder
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-lg p-1.5 text-center shadow-xs">
+                <p className="text-[7px] font-mono font-bold text-slate-500 uppercase">
+                  EXPORT
+                </p>
+                <p className="text-[10px] sm:text-xs font-black text-blue-700 font-montserrat">
+                  Excel &amp; Print
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-lg p-1.5 text-center shadow-xs">
+                <p className="text-[7px] font-mono font-bold text-slate-500 uppercase">
+                  SECURITY
+                </p>
+                <p className="text-[10px] sm:text-xs font-black text-slate-900 font-montserrat">
+                  Spatie RBAC
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+
       case "pms":
       case "microservice":
       case "security":
@@ -1998,25 +2129,11 @@ export function Projects() {
               </div>
             </div>
 
-            {/* Modal Footer Links */}
+            {/* Modal Footer */}
             <div className="flex items-center justify-between px-5 sm:px-7 py-3.5 border-t border-sky-500/25 bg-[#010309]/95 shrink-0">
               <span className="font-mono text-[9px] text-zinc-500 uppercase">
                 PRESS ESC OR CLICK OUTSIDE TO CLOSE
               </span>
-
-              <div className="flex items-center gap-2">
-                {selectedProject.githubUrl && (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-sky-400/70 bg-sky-950/70 hover:bg-sky-400 hover:text-black text-sky-300 font-mono text-[10px] tracking-widest uppercase transition-all cursor-pointer"
-                  >
-                    <span>GITHUB REPO</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
             </div>
           </div>
         </div>
