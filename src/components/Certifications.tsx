@@ -14,13 +14,13 @@ import {
 } from "lucide-react";
 
 // ============================================================================
-// Certification Types & Data
+// Certification Types & Data (Backed by /public/cetificates)
 // ============================================================================
 export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
-  date: string;
+  date?: string;
   credentialId: string;
   category: string;
   accentFrom: string;
@@ -28,137 +28,135 @@ export interface CertificationItem {
   badgeColor: string;
   description: string;
   skills: string[];
-  /** Drop in a real certificate image path under /images/certifications/... */
-  image?: string;
+  /** Certificate image under /cetificates/... */
+  image: string;
   verifyUrl?: string;
 }
 
 const CERTIFICATIONS_DATA: CertificationItem[] = [
   {
-    id: "full-stack-engineering",
-    title: "Full-Stack Web Engineering",
-    issuer: "Meta · Coursera",
-    date: "2025",
-    credentialId: "FSW-2025-8841",
-    category: "Full-Stack",
+    id: "ibm-react-course",
+    title: "Developing Front-End Apps with React",
+    issuer: "IBM · Coursera",
+    date: "Jun 27, 2025",
+    credentialId: "DQJFFMXCH8VJ",
+    category: "React & Frontend",
     accentFrom: "#0ea5e9",
     accentTo: "#1d4ed8",
     badgeColor: "#38bdf8",
     description:
-      "End-to-end architecture covering React, Next.js, TypeScript, RESTful APIs, relational data modeling, and production deployment pipelines.",
-    skills: ["React", "Next.js", "TypeScript", "REST APIs"],
+      "Authorized by IBM and offered through Coursera, covering modern React component architecture, hooks, state management, REST integration, and production front-end application engineering.",
+    skills: ["React", "JSX", "Hooks & State", "Front-End Apps"],
+    image: "/cetificates/Developing Front-End Apps with React.webp",
+    verifyUrl: "https://coursera.org/verify/DQJFFMXCH8VJ",
   },
   {
-    id: "solutions-architecture",
-    title: "Solutions Architecture",
-    issuer: "AWS Training & Certification",
-    date: "2025",
-    credentialId: "AWS-SA-9032",
-    category: "Cloud & Architecture",
-    accentFrom: "#38bdf8",
-    accentTo: "#0284c7",
-    badgeColor: "#7dd3fc",
-    description:
-      "Designing resilient, scalable, high-availability cloud infrastructures, S3 object storage pipelines, and secure multi-tier enterprise deployments.",
-    skills: ["AWS S3", "Cloud Architecture", "Scalability", "Security"],
-  },
-  {
-    id: "backend-api-architecture",
-    title: "Enterprise Backend & APIs",
-    issuer: "Laravel & Node.js Track",
-    date: "2024",
-    credentialId: "API-2024-5120",
-    category: "Backend",
+    id: "ibm-react-v2-credential",
+    title: "Front-end Development with React V2",
+    issuer: "IBM Skills Network · Credly",
+    date: "Jun 27, 2025",
+    credentialId: "745678a2-993a-4373-9985-a54ebbcbc18c",
+    category: "IBM Digital Credential",
     accentFrom: "#2563eb",
     accentTo: "#1e40af",
     badgeColor: "#60a5fa",
     description:
-      "Production REST API design with Laravel, Express, RBAC authorization, OAuth 2.0 / JWT security, webhook orchestration, and Swagger / OpenAPI 3.",
-    skills: ["Laravel", "Node.js", "Express 5", "OpenAPI 3"],
+      "Verified IBM Digital Credential issued via Coursera & Credly recognizing hands-on proficiency in React V2 component lifecycles, interactive UI workflows, and scalable front-end architecture.",
+    skills: ["React V2", "IBM Skills Network", "SPA Architecture", "Credly"],
+    image: "/cetificates/IBM Front-end Development with React V2.webp",
+    verifyUrl:
+      "https://www.credly.com/badges/745678a2-993a-4373-9985-a54ebbcbc18c",
   },
   {
-    id: "database-engineering",
-    title: "Database Design & SQL BI",
-    issuer: "Oracle · MySQL Track",
-    date: "2024",
-    credentialId: "SQL-2024-4419",
-    category: "Data & BI",
+    id: "uom-server-side-web",
+    title: "Server-side Web Programming",
+    issuer: "University of Moratuwa · CODL",
+    credentialId: "qSz2pGbrE3",
+    category: "Backend Engineering",
     accentFrom: "#0284c7",
-    accentTo: "#0f766e",
+    accentTo: "#1e3a8a",
     badgeColor: "#38bdf8",
     description:
-      "Advanced relational schema architecture, complex query optimization, indexing strategies, transactional integrity, and dynamic BI reporting engines.",
-    skills: ["MySQL", "Query Tuning", "Sequelize / Eloquent", "BI Analytics"],
+      "Online learning programme conducted by the Department of Information Technology, Faculty of Information Technology, University of Moratuwa focusing on server-side web architecture, APIs, and database-driven systems.",
+    skills: ["Server-Side Web", "REST APIs", "Backend Logic", "Databases"],
+    image: "/cetificates/Server-side_Web_Programming_E-Certificate.webp",
+    verifyUrl: "https://open.uom.lk/verify",
   },
   {
-    id: "ai-engineering",
-    title: "Applied AI & LLM Integration",
-    issuer: "DeepLearning.AI",
-    date: "2025",
-    credentialId: "AI-2025-7721",
-    category: "AI Systems",
-    accentFrom: "#3b82f6",
-    accentTo: "#4f46e5",
-    badgeColor: "#818cf8",
+    id: "uom-front-end-web",
+    title: "Front-End Web Development",
+    issuer: "University of Moratuwa · CODL",
+    credentialId: "eb7wKJ8F1l",
+    category: "Frontend Development",
+    accentFrom: "#38bdf8",
+    accentTo: "#0284c7",
+    badgeColor: "#7dd3fc",
     description:
-      "Integrating production LLM APIs into enterprise ERP and BI platforms for natural-language SQL generation, chart synthesis, and guided workflow copilots.",
-    skills: ["LLM APIs", "Prompt Engineering", "NL-to-SQL", "AI Workflows"],
+      "Online learning programme conducted by the Department of Information Technology, Faculty of Information Technology, University of Moratuwa covering responsive front-end engineering, JavaScript, and modern web interfaces.",
+    skills: ["HTML5 & CSS3", "JavaScript", "Responsive UI", "Web Apps"],
+    image: "/cetificates/Front-End_Web_Development_E-Certificate.webp",
+    verifyUrl: "https://open.uom.lk/verify",
   },
   {
-    id: "ui-ux-systems",
-    title: "UI/UX & Design Systems",
-    issuer: "Google · Coursera",
-    date: "2024",
-    credentialId: "UX-2024-3198",
-    category: "Design",
+    id: "uom-web-design",
+    title: "Web Design for Beginners",
+    issuer: "University of Moratuwa · CODL",
+    credentialId: "GkE7iN1BGZ",
+    category: "Web Design",
     accentFrom: "#06b6d4",
     accentTo: "#2563eb",
     badgeColor: "#22d3ee",
     description:
-      "Crafting responsive enterprise dashboards, accessible design systems, motion choreography, and high-clarity data visualization interfaces.",
-    skills: ["Design Systems", "Tailwind CSS", "Responsive UI", "Prototyping"],
+      "Online learning programme conducted by the Department of Information Technology, Faculty of Information Technology, University of Moratuwa covering semantic web design, responsive layouts, and UI fundamentals.",
+    skills: ["Web Design", "Semantic HTML", "CSS Layouts", "UI Fundamentals"],
+    image: "/cetificates/Web_Design_for_Beginners_E-Certificate.webp",
+    verifyUrl: "https://open.uom.lk/verify",
   },
   {
-    id: "payment-security",
-    title: "FinTech & Payment Gateways",
-    issuer: "Enterprise Commerce Track",
-    date: "2024",
-    credentialId: "PAY-2024-6610",
-    category: "FinTech",
+    id: "elearning-web-dev",
+    title: "Web Developing for Beginners [LIVE]",
+    issuer: "eLearning.lk · Batch 01",
+    date: "Sep 8, 2023",
+    credentialId: "ELK-LIVE-BATCH-01",
+    category: "Web Development",
     accentFrom: "#0ea5e9",
-    accentTo: "#1e3a8a",
+    accentTo: "#0f766e",
     badgeColor: "#38bdf8",
     description:
-      "Implementing secure multi-gateway checkout orchestration, server-to-server webhook signature verification, BNPL flows, and automated reconciliation.",
-    skills: ["PayHere", "Mintpay", "Koko BNPL", "Webhooks"],
+      "Certificate of Completion awarded by eLearning.lk PVT LTD for successfully completing the live cohort Web Developing for Beginners programme with practical hands-on web development projects.",
+    skills: ["Web Development", "Live Cohort", "HTML / CSS / JS", "Foundations"],
+    image: "/cetificates/Web Dev Cetificate.jpg",
   },
   {
-    id: "devops-ci-cd",
-    title: "DevOps, Linux & PM2 Ops",
-    issuer: "Linux Foundation Track",
-    date: "2024",
-    credentialId: "OPS-2024-2094",
-    category: "DevOps",
+    id: "uom-python-programming",
+    title: "Python Programming",
+    issuer: "University of Moratuwa · CODL",
+    credentialId: "T9JyhbVpyJ",
+    category: "Python & CS",
+    accentFrom: "#3b82f6",
+    accentTo: "#4f46e5",
+    badgeColor: "#818cf8",
+    description:
+      "Online learning programme conducted by the Department of Computer Science & Engineering, Faculty of Engineering, University of Moratuwa covering core Python programming, data structures, and algorithmic problem solving.",
+    skills: ["Python", "Data Structures", "Problem Solving", "CSE · UoM"],
+    image: "/cetificates/Python_Programming_E-Certificate.webp",
+    verifyUrl: "https://open.uom.lk/verify",
+  },
+  {
+    id: "uom-python-beginners",
+    title: "Python for Beginners",
+    issuer: "University of Moratuwa · CODL",
+    date: "Mar 5, 2023",
+    credentialId: "UeXnSi6F8r",
+    category: "Python & CS",
     accentFrom: "#1d4ed8",
     accentTo: "#0f172a",
     badgeColor: "#60a5fa",
     description:
-      "Zero-downtime deployment workflows, PM2 process clustering, automated cron orchestration, Nginx reverse proxies, and environment hardening.",
-    skills: ["PM2", "Nginx", "CI/CD", "Linux Server"],
-  },
-  {
-    id: "mobile-cloud-messaging",
-    title: "Mobile Cloud & Realtime Ops",
-    issuer: "Firebase · Google Cloud",
-    date: "2025",
-    credentialId: "FCM-2025-3305",
-    category: "Mobile & Cloud",
-    accentFrom: "#0284c7",
-    accentTo: "#1d4ed8",
-    badgeColor: "#7dd3fc",
-    description:
-      "Cross-platform mobile backend architecture featuring Firebase Cloud Messaging (FCM), Google & Apple Sign-In, and app version lifecycle control.",
-    skills: ["Firebase FCM", "Google Auth", "Apple Sign-In", "Mobile APIs"],
+      "Online learning programme conducted by the Department of Computer Science & Engineering, Faculty of Engineering, University of Moratuwa establishing foundational programming logic and Python fundamentals.",
+    skills: ["Python Basics", "Programming Logic", "Algorithms", "CSE · UoM"],
+    image: "/cetificates/Python_for_Beginners_E-Certificate.webp",
+    verifyUrl: "https://open.uom.lk/verify",
   },
 ];
 
@@ -174,106 +172,16 @@ function CertificatePlate({
   cert: CertificationItem;
   large?: boolean;
 }) {
-  if (cert.image) {
-    return (
-      <div className="relative w-full h-full bg-[#040a17] overflow-hidden">
-        <Image
-          src={cert.image}
-          alt={`${cert.title} — ${cert.issuer}`}
-          fill
-          unoptimized
-          className="object-contain p-1"
-          sizes={large ? "90vw" : "(max-width: 1024px) 50vw, 22vw"}
-        />
-      </div>
-    );
-  }
-
   return (
-    <div
-      className={`relative w-full h-full overflow-hidden bg-linear-to-br from-[#f8fbff] via-[#eef5ff] to-[#e2eefc] text-[#0b1930] flex flex-col justify-between ${
-        large ? "p-6 sm:p-8" : "p-2.5 sm:p-3 lg:p-[6%]"
-      }`}
-    >
-      {/* Top Sapphire Accent Bar */}
-      <div
-        className="absolute inset-x-0 top-0 h-[4px]"
-        style={{
-          background: `linear-gradient(90deg, ${cert.accentFrom}, ${cert.accentTo})`,
-        }}
+    <div className="relative w-full h-full bg-[#040a17] overflow-hidden">
+      <Image
+        src={encodeURI(cert.image)}
+        alt={`${cert.title} — ${cert.issuer}`}
+        fill
+        unoptimized
+        className={large ? "object-contain p-1.5 sm:p-2" : "object-contain p-0.5"}
+        sizes={large ? "90vw" : "(max-width: 1024px) 50vw, 22vw"}
       />
-
-      {/* Subtle Architectural Watermark Ring */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[14%] -bottom-[24%] w-[52%] aspect-square rounded-full border-[1.5px] border-sky-500/15"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[8%] -bottom-[18%] w-[36%] aspect-square rounded-full border border-blue-600/15"
-      />
-
-      {/* Top Row: Issuer + Verified Seal */}
-      <div className="relative z-10 flex items-center justify-between gap-2">
-        <span
-          className={`font-semibold uppercase tracking-[0.14em] text-[#1e4b7a] truncate ${
-            large ? "text-xs sm:text-sm" : "text-[7px] sm:text-[9px] lg:text-[0.52vw]"
-          }`}
-        >
-          {cert.issuer}
-        </span>
-        <span
-          className={`shrink-0 inline-flex items-center justify-center rounded-full bg-linear-to-br from-sky-500 to-blue-700 text-white shadow-sm ${
-            large ? "w-9 h-9" : "w-4 h-4 sm:w-5 sm:h-5 lg:w-[1.3vw] lg:h-[1.3vw]"
-          }`}
-        >
-          <Award className={large ? "w-4.5 h-4.5" : "w-2.5 h-2.5 lg:w-[0.75vw] lg:h-[0.75vw]"} />
-        </span>
-      </div>
-
-      {/* Center: Certificate Title & Recipient */}
-      <div className="relative z-10 my-auto py-1">
-        <div
-          className={`uppercase tracking-[0.22em] text-sky-700/80 font-bold ${
-            large ? "text-[11px] mb-1.5" : "text-[5.5px] sm:text-[7px] lg:text-[0.42vw] mb-0.5"
-          }`}
-        >
-          Certificate of Achievement
-        </div>
-        <div
-          className={`font-bold text-[#07142b] leading-[1.15] line-clamp-2 ${
-            large ? "text-xl sm:text-3xl" : "text-[9.5px] sm:text-xs lg:text-[0.78vw]"
-          }`}
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-        >
-          {cert.title}
-        </div>
-        <div
-          className={`mt-1 font-medium text-slate-600 truncate ${
-            large ? "text-sm sm:text-base mt-2" : "text-[7px] sm:text-[8.5px] lg:text-[0.5vw]"
-          }`}
-        >
-          Awarded to <span className="font-semibold text-[#0b2545]">Thamalpath</span>
-        </div>
-      </div>
-
-      {/* Bottom Row: Credential ID & Year */}
-      <div className="relative z-10 flex items-center justify-between border-t border-sky-900/10 pt-1">
-        <span
-          className={`font-mono text-slate-500 truncate ${
-            large ? "text-xs" : "text-[6px] sm:text-[7.5px] lg:text-[0.44vw]"
-          }`}
-        >
-          ID: {cert.credentialId}
-        </span>
-        <span
-          className={`font-semibold text-[#0c4a6e] ${
-            large ? "text-xs" : "text-[6.5px] sm:text-[8px] lg:text-[0.46vw]"
-          }`}
-        >
-          {cert.date}
-        </span>
-      </div>
     </div>
   );
 }
@@ -789,12 +697,14 @@ export function Certifications() {
                     <Award className="w-4 h-4 text-sky-400" />
                     {selectedCert.issuer}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-sky-400" />
-                    Issued {selectedCert.date}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-300/90">
-                    <CheckCircle2 className="w-4 h-4 text-sky-400" />
+                  {selectedCert.date && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="w-4 h-4 text-sky-400" />
+                      Issued {selectedCert.date}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-300/90 break-all">
+                    <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
                     ID: {selectedCert.credentialId}
                   </span>
                 </div>
@@ -814,19 +724,29 @@ export function Certifications() {
                   ))}
                 </div>
 
-                {selectedCert.verifyUrl && (
-                  <div className="pt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={encodeURI(selectedCert.image)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-100 hover:bg-sky-500/30 hover:text-white text-xs sm:text-sm font-semibold transition-colors"
+                  >
+                    Open Full Certificate
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+
+                  {selectedCert.verifyUrl && (
                     <a
                       href={selectedCert.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 hover:bg-sky-500/30 hover:text-white text-xs sm:text-sm font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#091a36] border border-sky-400/30 text-sky-200 hover:bg-sky-500/20 hover:border-sky-300/60 hover:text-white text-xs sm:text-sm font-semibold transition-colors"
                     >
                       Verify Credential
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           </div>
